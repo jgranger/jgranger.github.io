@@ -1,0 +1,52 @@
+/* momoProto's full stylesheet, scanned only over the Ask Product guide and the few shared
+   pieces it uses, then the book's palette on top. Lives inside each island's shadow root. */
+@import "./.mp/src/.islands-styles.css";
+@source "./.mp/src/components/ask-product-guide";
+@source "./.mp/src/components/ui";
+@source "./.mp/src/components/fastlane-guide";
+@source "./.mp/src/components/entity-pages";
+
+/* Agentic Journey's palette (jgranger.github.io styles/globals.css), mapped onto momoProto's names. */
+.dark.book {
+  --background: #05070d;
+  --foreground: #e8eef5;
+  --foreground-secondary: #c7d2de;
+  --foreground-subtle: #8a9bb0;
+  --muted: #0b1220;
+  --muted-foreground: #8a9bb0;
+  --card: #0b1220;
+  --card-foreground: #e8eef5;
+  --popover: #0b1220;
+  --border: color-mix(in oklab, #22d3ee 25%, transparent);
+  --input: color-mix(in oklab, #22d3ee 30%, transparent);
+  --ring: color-mix(in oklab, #22d3ee 60%, transparent);
+  --primary: #22d3ee;
+  --primary-foreground: #05070d;
+  --secondary: #a78bfa;
+  --secondary-foreground: #05070d;
+  --accent: #ec4899;
+  --accent-foreground: #05070d;
+  --info: #a78bfa;
+  --info-foreground: #05070d;
+  --brand-night-sky: #0b1220;
+  --night-sky-foreground: #e8eef5;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Fraunces", ui-serif, Georgia, serif;
+  font-family: var(--font-sans);
+  color: var(--foreground);
+  -webkit-font-smoothing: antialiased;
+}
+/* The island sits in the article's column: drop the page band's own gutters and the
+   knowledge section's text column, which the article already says in prose. */
+.island-where-the-answer-lived section { padding: 0 !important; }
+.island-where-the-answer-lived section > div > div > div:first-child { display: none; }
+.island-where-the-answer-lived figure { grid-column: 1 / -1; }
+.island-how-it-performs section { padding: 0 !important; }
+/* The article already has these: its own section heading and figures date, and its own ending. */
+.island-how-it-performs section > div > div:first-child { display: none; }
+.island-where-the-answer-lived blockquote { display: none; }
+/* The hours bars' colours live in a momoProto sheet the islands don't load; the book's accents instead. */
+.bg-cause-crimson { background-color: #22d3ee; }
+.bg-cause-coral { background-color: #a78bfa; }
+.bg-cause-periwinkle { background-color: #ec4899; }
+.bg-cause-stone, .bg-cause-night, .bg-cause-gold { background-color: #8a9bb0; }

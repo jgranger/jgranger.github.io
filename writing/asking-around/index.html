@@ -11,91 +11,84 @@
 <meta property="og:url" content="https://jgranger.github.io/writing/asking-around/">
 <meta name="author" content="Jonathan Granger">
 <title>Asking Around in All the Right Places</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Work+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Public+Sans:ital,wght@0,400..700;1,400&display=swap">
 <style>
 :root {
-  /* momoProto's tokens: white page, night-sky text, crimson accent, parchment panels. */
-  --bg: #ffffff; --fg: #2d2c3e; --muted: color-mix(in oklab, #2d2c3e 68%, transparent);
-  --rule: color-mix(in oklab, #2d2c3e 12%, transparent);
-  --accent: #a4275e; --slot: #f3f2e6; --people: #a4275e; --card: #ffffff;
-  --display: "Outfit", system-ui, sans-serif;
-  --body: "Work Sans", system-ui, sans-serif;
-  --ui: "Work Sans", system-ui, sans-serif;
+  /* Agentic Journey's palette and type (jgranger.github.io styles/globals.css): one style for
+     everything under the writing page. Dark only, like the book. */
+  --bg: #05070d; --elev: #0b1220; --fg: #e8eef5; --fg2: #c7d2de; --muted: #8a9bb0;
+  --body-ink: oklch(0.872 0.01 258.338);
+  --cyan: #22d3ee; --violet: #a78bfa; --magenta: #ec4899;
+  --rule: color-mix(in oklab, var(--cyan) 25%, transparent);
+  --accent: var(--cyan); --slot: var(--elev); --people: var(--violet); --card: var(--elev);
+  --display: "Fraunces", ui-serif, Georgia, serif;
+  --body: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --ui: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --reading: min(100%, 58rem); --wide: min(100%, 72rem);
+  --text-h1: clamp(2.25rem, 1.7rem + 2.8vw, 4.5rem);
+  --text-h2: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
+  --text-h3: clamp(1.4rem, 1.2rem + 0.6vw, 1.75rem);
+  --text-lead: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --text-p1: clamp(1.1875rem, 1.05rem + 0.55vw, 1.375rem);
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #2d2c3e; --fg: #f3f2e6; --muted: color-mix(in oklab, #f3f2e6 70%, transparent);
-  --rule: color-mix(in oklab, #f3f2e6 12%, transparent);
-  --accent: #e58bb0; --slot: #3a3950; --people: #e58bb0; --card: #38374b; color-scheme: dark } }
-:root[data-theme="dark"] {
-  --bg: #2d2c3e; --fg: #f3f2e6; --muted: color-mix(in oklab, #f3f2e6 70%, transparent);
-  --rule: color-mix(in oklab, #f3f2e6 12%, transparent);
-  --accent: #e58bb0; --slot: #3a3950; --people: #e58bb0; --card: #38374b; color-scheme: dark }
-.fig .dk { display: none }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fig .dk { display: block }
-  :root:not([data-theme="light"]) .fig .lt { display: none } }
-:root[data-theme="dark"] .fig .dk { display: block }
-:root[data-theme="dark"] .fig .lt { display: none }
-.fig { align-self: center; width: min(calc(100vw - 32px), 64rem); margin: 1.5rem 0; }
-.fig img, .fig video { display: block; width: 100%; height: auto; }
-.fig figcaption { text-align: right; }
-.fig .shot { margin: 0 auto; }
-.fig .narrow { display: none }
-@media (max-width: 640px) { .fig .wide { display: none } .fig .narrow { display: block } }
-body { background: var(--bg); color: var(--fg); font-family: var(--body);
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 4rem; }
-.bar { font-family: var(--ui); font-size: 0.8rem; color: var(--muted);
-  border-bottom: 1px solid var(--rule); padding-block: 0.75rem; margin-bottom: 3rem;
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body);
+  -webkit-font-smoothing: antialiased; padding-bottom: 6rem; }
+.fig .lt { display: none }
+.mast { max-width: 84rem; margin: 0 auto; }
+.mast > div { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem;
+  margin-inline: clamp(1rem, 3.5vw, 3rem); border-bottom: 1px solid var(--rule); font-family: var(--display); }
+.mast a { color: var(--fg); text-decoration: none; min-height: 2.75rem; display: inline-flex; align-items: center; }
+.mast .who { font-size: clamp(1rem, 1.5vw, 1.25rem); }
+.mast nav { display: flex; gap: clamp(1rem, 3vw, 2.5rem); font-size: 0.95rem; }
+.mast nav a { color: var(--fg2); } .mast a:hover { color: var(--cyan); }
+.bar { font-family: var(--ui); font-size: 0.8rem; color: var(--muted); max-width: var(--reading); margin: 0 auto;
+  border-bottom: 1px solid var(--rule); padding-block: 0.75rem;
   display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; justify-content: space-between; }
 .bar b { color: var(--accent); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-article { max-width: 42rem; margin: 0 auto; display: flex; flex-direction: column; gap: 1.25rem; }
-h1 { font-family: var(--display); font-weight: 600; font-size: clamp(2.2rem, 6vw, 3.2rem); line-height: 1.1;
-  margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
-.sub { font-family: var(--body); font-size: 1.2rem; color: var(--muted); margin: 0; }
-.byline { font-family: var(--ui); font-size: 0.9rem; color: var(--muted); margin: 0 0 1.5rem; }
-h2 { font-family: var(--display); font-weight: 600; font-size: 1.75rem; line-height: 1.25; margin: 2rem 0 0; text-wrap: balance; }
-h3 { font-family: var(--display); font-weight: 600; font-size: 1.3rem; line-height: 1.3; margin: 1.5rem 0 0; }
-p { font-size: 1.08rem; line-height: 1.7; margin: 0; color: color-mix(in oklab, var(--fg) 85%, transparent); }
-a { color: var(--accent); }
+article { display: flex; flex-direction: column; align-items: center;
+  padding: clamp(2.5rem, 6vw, 5rem) clamp(1rem, 3.5vw, 3rem) 0; }
+article > * { width: var(--reading); }
+.eyebrow { font-size: 0.8rem; letter-spacing: 0.0625rem; text-transform: uppercase; color: var(--muted); margin: 0 0 0.5rem; }
+h1 { font-family: var(--display); font-weight: 600; font-size: var(--text-h1); line-height: 1.08;
+  margin: 0; text-wrap: balance; }
+.sub { font-size: var(--text-lead); line-height: 1.45; color: var(--fg2); margin: 1rem 0 0; text-wrap: pretty; }
+.byline { font-size: 0.95rem; color: var(--muted); margin: 1.25rem 0 clamp(2.5rem, 5vw, 3.5rem); }
+h2 { font-family: var(--display); font-weight: 600; font-size: var(--text-h2); line-height: 1.15;
+  margin: clamp(3rem, 6vw, 4.5rem) 0 1.25rem; text-wrap: balance; color: #fff; }
+h3 { font-family: var(--display); font-weight: 600; font-size: var(--text-h3); line-height: 1.5;
+  margin: 2.25rem 0 0.9rem; color: #fff; }
+p { font-size: var(--text-p1); line-height: 1.72; margin: 0 0 1.25em; color: var(--body-ink); text-wrap: pretty; }
+a { color: var(--cyan); }
+.fig { width: var(--wide); margin: 2rem 0 3rem; font-family: var(--ui); }
+.fig.island { min-height: 12rem; }
+.fig.island.film { width: min(100%, 80rem); }
+.fig img, .fig video { display: block; width: 100%; height: auto; }
+.fig figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 0.75rem; line-height: 1.5; }
+.fig noscript p { font-size: 1rem; color: var(--muted); }
 .slot { font-family: var(--ui); background: var(--slot); border: 1px dashed var(--accent);
   border-radius: 6px; padding: 1rem 1.1rem; margin-block: 0.75rem; display: flex; flex-direction: column; gap: 0.35rem; }
 .slot .k { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
 .slot .n { font-weight: 600; font-size: 0.98rem; }
-.fig { margin: 1rem 0; font-family: var(--ui); }
-.fig figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; line-height: 1.5; }
 .slot .d { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+@media (max-width: 639px) { p { line-height: 1.75; } }
 </style>
-<style>.back{max-width:42rem;margin:0 auto 1.5rem;padding-top:1.5rem;font-family:var(--ui);font-size:.9rem}.back a{color:var(--muted);text-decoration:none}.back a:hover{color:var(--accent)}</style>
+<script type="module" src="islands/islands.js"></script>
+<link rel="stylesheet" href="islands/style.css">
 </head>
 <body>
-<nav class="back"><a href="../">Writing by Jonathan Granger</a></nav><article><h1>Asking Around in All the Right Places</h1><p class="sub">How answering product questions became a learning system that grows with our people</p><p class="byline">Jonathan Granger · momoGood · <time datetime="2026-12-04">December 4, 2026</time></p><p>momoGood builds a giving platform for nonprofits that brings together momoGood Messaging, Events &amp; Auctions and workplace giving. We grew through acquisition and nobody knew the combined product end to end. Knowledge sat in our code, in our tickets and with the people who built each product. The documentation didn't always match what the product did. Questions often went by direct message to whoever might know. Whoever asked got an answer. The next person with the same question had to ask again.</p>
+<header class="mast"><div><a class="who" href="../">Jonathan Granger</a><nav><a href="../">Writing</a><a href="https://agentic-journey-content.onrender.com">Agentic Journey</a></nav></div></header><article><p class="eyebrow">momoGood · Article</p><h1>Asking Around in All the Right Places</h1><p class="sub">How answering product questions became a learning system that grows with our people</p><p class="byline">Jonathan Granger · <time datetime="2026-12-04">December 4, 2026</time></p><p>momoGood builds a giving platform for nonprofits that brings together momoGood Messaging, Events &amp; Auctions and workplace giving. We grew through acquisition and nobody knew the combined product end to end. Knowledge sat in our code, in our tickets and with the people who built each product. The documentation didn't always match what the product did. Questions often went by direct message to whoever might know. Whoever asked got an answer. The next person with the same question had to ask again.</p>
 <p>So we built Ask Product. It's an AI agent that answers our employees' questions about how our products work. People ask in their own words in a Slack channel and it replies in the thread with the sources it used. It first checks the answers our product team has already confirmed. Then it searches the product documents we keep with our tickets, our guides to features and integrations, and the documentation and code behind each product. Most of its answers come from the code.</p>
+<figure class="fig island film"><div data-island="slack-film"><noscript><p>This graphic is drawn by a script. Turn on JavaScript to see it.</p></noscript></div></figure>
 <p>The agent was the first thing we built. Its answers are only as good as what it can search, so we built a system that keeps those sources current. Most importantly we built a learning system that runs both ways. Everyone who reads a reply learns how our products work. The product team confirms and corrects what the agent found and adds what was never written down.</p>
+<figure class="fig island"><div data-island="the-learning-flywheel"><noscript><p>This graphic is drawn by a script. Turn on JavaScript to see it.</p></noscript></div></figure>
 <h2>The agent</h2>
 <p>Ask Product starts with what our product team has already confirmed. Every reply they approve or correct is saved. A new question is matched against those saved answers by meaning so the same question in different words still finds them. A strong match posts right away. A question about one of our integrations goes first to that integration's own guide.</p>
 <p>When nothing saved fits, Ask Product works out which product the question is about. Then it searches the code, the documentation and the product documents kept with our tickets at the same time. It writes a reply from what it found and searches again when something is missing. A separate review reads the draft before it posts. A draft the review has doubts about still posts so nobody is kept waiting. It's marked for review and the product team is tagged.</p>
-<figure class="fig"><style>
-.ng-path ol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0}
-.ng-path li{display:grid;grid-template-columns:36px 1fr;gap:12px;position:relative;padding-bottom:16px}
-.ng-path li:not(:last-child)::before{content:"";position:absolute;left:17px;top:36px;bottom:0;width:2px;background:var(--rule)}
-.ng-path .dot{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:600;background:var(--card);border:2px solid var(--rule);font-variant-numeric:tabular-nums}
-.ng-path li:first-child .dot,.ng-path li:last-child .dot{background:var(--accent);border-color:var(--accent);color:var(--bg)}
-.ng-path .nm{font-family:var(--display);font-weight:600;font-size:1.05rem;line-height:1.3;padding-top:6px}
-.ng-path .tg{color:var(--muted);font-weight:400;font-family:var(--ui);font-size:.95rem}
-.ng-path .dt{margin-top:4px;color:color-mix(in oklab,var(--fg) 85%,transparent)}
-.ng-path .short{margin:4px 0 16px 48px;border:1.5px dashed var(--accent);border-radius:12px;padding:10px 14px;font-size:.95rem}
-.ng-path .short b{color:var(--accent)}
-</style><style>
-.ng{font-family:var(--ui);color:var(--fg);font-size:1rem;line-height:1.5}
-.ng *{box-sizing:border-box;min-width:0}
-.ng p{font-size:inherit;line-height:inherit;color:inherit;margin:0}
-.ng .panel{background:var(--slot);border-radius:16px;padding:clamp(16px,4vw,28px)}
-.ng .kick{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--muted)}
-.ng .ttl{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,3.6vw,1.4rem);line-height:1.25;margin-top:4px;text-wrap:balance}
-.ng .sub{color:var(--muted);margin-top:6px}
-.ng .asof{font-size:.8rem;color:var(--muted);text-align:right;margin-top:8px}
-.ng .num{font-variant-numeric:tabular-nums}
-</style><div class="ng ng-path" role="figure" aria-label="The seven steps from a question to a posted answer, with the shortcut a strong saved match takes."><div class="panel"><p class=kick>How it answers</p><p class="ttl">From a question to an answer in the thread</p><ol><li><span class="dot">1</span><div><p class="nm">Question <span class="tg">· Asked in Slack</span></p><p class="dt">Anyone at momoGood asks in a Slack channel, in their own words. No form, no keywords. To ask a follow-up, they mention Ask Product in the thread.</p></div></li><li><span class="dot">2</span><div><p class="nm">Saved answers <span class="tg">· Checked first</span></p><p class="dt">Answers the product team approved or corrected are checked first, by meaning, not exact words. A strong match is posted at once. Close matches become a starting point.</p></div></li><li style="display:block;padding:0"><p class="short"><b>Strong match.</b> A strong saved match skips the search and is posted at once, labelled Approved. Every approval makes this path more likely next time.</p></li><li><span class="dot">3</span><div><p class="nm">Which product <span class="tg">· And who to tag</span></p><p class="dt">Ask Product works out which product the question is about. Roadmap and timeline questions go straight to the product team instead of being guessed at.</p></div></li><li><span class="dot">4</span><div><p class="nm">Search <span class="tg">· Four sources at once</span></p><p class="dt">It searches our code, our documentation, the product documents kept with our tickets and the integrations catalog at the same time.</p></div></li><li><span class="dot">5</span><div><p class="nm">Write <span class="tg">· From the evidence</span></p><p class="dt">The agent writes the answer from what the search found. When something is missing it can look again.</p></div></li><li><span class="dot">6</span><div><p class="nm">Checks <span class="tg">· Review the draft</span></p><p class="dt">Checks read the draft before anyone sees it. If one has doubts, the answer still posts, labelled Needs review, and the product team is tagged.</p></div></li><li><span class="dot">7</span><div><p class="nm">Answer <span class="tg">· Posted in the thread</span></p><p class="dt">The answer arrives in the thread with its label and the sources it came from.</p></div></li></ol></div></div></figure>
+<figure class="fig island"><div data-island="the-answer-path"><noscript><p>This graphic is drawn by a script. Turn on JavaScript to see it.</p></noscript></div></figure>
 <h3>Reading the code and weighing the documents</h3>
 <p>Most of Ask Product's answers come from our code. The code is what our products actually run and it's often more current than anything written about them. Ask Product searches the code behind each product and reads it to understand how the product behaves. Then it explains what it found in plain product language. The reply never includes code or file names.</p>
 <p>Documents need more care. The documents our product team keeps with our tickets range from finished product guides to release notes, early specs and meeting notes. They don't all deserve the same trust. Ask Product weighs each one by the kind of document it is. It cites a curated product guide directly and uses release notes to confirm that a feature exists and when it arrived. A spec may describe something we planned and never built. When a spec reads like a proposal, Ask Product says so and points the person to the product team. It never cites meeting notes as product facts. It also treats sections marked as future work or out of scope as plans even when the rest of the document describes what's live.</p>
@@ -108,158 +101,23 @@ a { color: var(--accent); }
 <p>Documents age as well. When a reply cites a source nobody has refreshed in months, it tells the reader to confirm with the product team. When someone updates a document, Ask Product reads the new version the next time it searches. Even the team's reviews are checked. A repair job compares what reviewers did in Slack with what we recorded and adds back any approval or correction that went unrecorded.</p>
 <h2>Learning together</h2>
 <p>The decision that shaped everything else was giving the product team the final word in the thread where the question was asked. Every reply shows its sources and which product it answered for. It says in plain words whether the team has approved it. They can approve it with a check mark, correct it, trim it or add what it missed. Whatever they settle on is saved. That's what Ask Product gives the next time the question comes up.</p>
-<figure class="fig"><style>
-.ng-replies .grid{display:grid;gap:20px;margin-top:16px}
-@media(min-width:760px){.ng-replies .grid{grid-template-columns:1fr 1.2fr;align-items:start}}
-.ng-replies ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.ng-replies li{display:grid;grid-template-columns:28px 1fr;gap:10px}
-.ng-replies .em{font-size:1.25rem;line-height:1.3}
-.ng-replies li b{font-weight:600}
-.ng-replies li span.s{color:var(--muted)}
-.ng-replies .thread{background:#1a1d21;color:#d1d2d3;border-radius:12px;padding:6px 0;font-size:.93rem}
-.ng-replies .msg{display:grid;grid-template-columns:32px 1fr;gap:10px;padding:8px 14px}
-.ng-replies .av{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:.75rem;color:#fff}
-.ng-replies .who{font-weight:700;color:#fff}
-.ng-replies .tm{color:#9a9b9e;font-size:.78rem;margin-left:6px}
-.ng-replies .rx{display:inline-block;margin-top:6px;border:1px solid #4a6b8a;background:#1d2b3a;border-radius:12px;padding:1px 8px;font-size:.8rem}
-.ng-replies hr{border:0;border-top:1px solid #35373b;margin:6px 14px}
-</style><style>
-.ng{font-family:var(--ui);color:var(--fg);font-size:1rem;line-height:1.5}
-.ng *{box-sizing:border-box;min-width:0}
-.ng p{font-size:inherit;line-height:inherit;color:inherit;margin:0}
-.ng .panel{background:var(--slot);border-radius:16px;padding:clamp(16px,4vw,28px)}
-.ng .kick{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--muted)}
-.ng .ttl{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,3.6vw,1.4rem);line-height:1.25;margin-top:4px;text-wrap:balance}
-.ng .sub{color:var(--muted);margin-top:6px}
-.ng .asof{font-size:.8rem;color:var(--muted);text-align:right;margin-top:8px}
-.ng .num{font-variant-numeric:tabular-nums}
-</style><div class="ng ng-replies" role="figure" aria-label="How the product team answers back in the thread: approve, reject, correct, trim or add."><div class="panel"><p class=kick>How the team answers back</p><p class="ttl">One reaction or one reply, saved for everyone</p><p class=sub>Reviews come from the product team. Their reactions and replies are what get saved.</p><div class="grid"><ul><li><span class="em" aria-hidden="true">✅</span><p><b>Approve.</b> React with a check mark. <span class="s">The answer is saved as given.</span></p></li><li><span class="em" aria-hidden="true">❌</span><p><b>Reject.</b> React with an X. <span class="s">Ask Product asks the team for the right answer.</span></p></li><li><span class="em" aria-hidden="true">✏️</span><p><b>Correct.</b> Reply with a pencil and the right answer. <span class="s">The correction is saved instead.</span></p></li><li><span class="em" aria-hidden="true">✂️</span><p><b>Trim.</b> Reply with scissors and a shorter version. <span class="s">The shorter answer is saved.</span></p></li><li><span class="em" aria-hidden="true">🧵</span><p><b>Add.</b> Reply with a thread and what was missing. <span class="s">It is added to the saved answer.</span></p></li></ul><div class="thread" aria-label="A reviewer approves one answer and corrects another in Slack"><div class="msg"><span class="av" style="background:#a4275e">AP</span><div><p><span class="who">Ask Product</span><span class="tm">9:08 AM</span></p><p>Q: Does the GoFundMe Pro integration sync unsubscribes back to GoFundMe Pro? Here’s what I found: …</p><span class=rx>✅ 1</span></div></div><div class="msg"><span class="av" style="background:#a4275e">AP</span><div><p><span class="who">Ask Product</span><span class="tm">9:12 AM</span></p><p>Answer approved by a product reviewer and added to the knowledge base.</p></div></div><hr><div class="msg"><span class="av" style="background:#a4275e">AP</span><div><p><span class="who">Ask Product</span><span class="tm">10:02 AM</span></p><p>Q: A customer changed a contact from opted in to opted out in Salesforce. Does that automatically opt them out in momoGood Messaging? Here’s what I found: …</p></div></div><div class="msg"><span class="av" style="background:#2bac76">PR</span><div><p><span class="who">Product reviewer</span><span class="tm">10:15 AM</span></p><p>✏️ No. Opting a contact out in Salesforce does not opt them out in momoGood Messaging. The sync is one way, from Salesforce into momoGood Messaging.</p></div></div><div class="msg"><span class="av" style="background:#a4275e">AP</span><div><p><span class="who">Ask Product</span><span class="tm">10:15 AM</span></p><p>✏️ Answer corrected by a product reviewer and saved to the knowledge base.</p></div></div></div></div></div></div></figure>
+<figure class="fig island"><div data-island="how-the-team-answers-back"><noscript><p>This graphic is drawn by a script. Turn on JavaScript to see it.</p></noscript></div></figure>
 <p>Ask Product doesn't learn from conversations on its own. It saves only what someone on the team approved, corrected, trimmed or added to. Nothing becomes a saved answer unless a person who knows the product put it there.</p>
 <h3>Grading against the team's answers</h3>
 <p>The team's corrections are also how we grade Ask Product. We keep a set of test questions we wrote ourselves. It catches any change that breaks something we already knew to check. It can't show how the agent handles the questions people actually bring. So the live grade uses the team's approval or correction as the answer key. It runs a few minutes after a thread's last reply.</p>
 <p>A corrected reply is rarely all wrong. A grading model splits the correction into its separate facts and looks for each one in Ask Product's reply. The main point counts more than the details. Before scoring, it searches our sources for every fact the reply left out. A fact no search could have found doesn't count against the agent.</p>
-<figure class="fig"><style>
-.ng-score .wrap{display:grid;gap:16px;margin-top:16px}
-@media(min-width:760px){.ng-score .wrap{grid-template-columns:1fr 200px;align-items:center}}
-.ng-score ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.ng-score li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:start;background:var(--card);border-radius:12px;padding:12px}
-.ng-score .ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem}
-.ng-score .full .ic{background:#2e7d4f;color:#fff}
-.ng-score .part .ic{background:var(--rule);color:var(--fg)}
-.ng-score .said{color:var(--muted);font-size:.9rem}
-.ng-score .pts{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ng-score .wt{display:block;color:var(--muted);font-weight:400;font-size:.8rem;text-align:right}
-.ng-score .total{background:var(--card);border-radius:12px;padding:16px;text-align:center}
-.ng-score .big{font-family:var(--display);font-weight:700;font-size:3.5rem;line-height:1}
-.ng-score .rule{color:var(--muted);font-size:.92rem;margin-top:12px}
-</style><style>
-.ng{font-family:var(--ui);color:var(--fg);font-size:1rem;line-height:1.5}
-.ng *{box-sizing:border-box;min-width:0}
-.ng p{font-size:inherit;line-height:inherit;color:inherit;margin:0}
-.ng .panel{background:var(--slot);border-radius:16px;padding:clamp(16px,4vw,28px)}
-.ng .kick{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--muted)}
-.ng .ttl{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,3.6vw,1.4rem);line-height:1.25;margin-top:4px;text-wrap:balance}
-.ng .sub{color:var(--muted);margin-top:6px}
-.ng .asof{font-size:.8rem;color:var(--muted);text-align:right;margin-top:8px}
-.ng .num{font-variant-numeric:tabular-nums}
-</style><div class="ng ng-score" role="figure" aria-label="A worked example: a correction split into facts, each checked against the agent&#x27;s answer to reach a score out of 100."><div class="panel"><p class=kick>A worked example</p><p class="ttl">How a corrected answer is scored</p><p class=sub>“When someone buys a table, how soon does it show in Raiser’s Edge, and do the auction items come across too?”</p><div class="wrap"><ol><li class="full"><span class="ic" aria-hidden="true">✓</span><div><p>Table purchases sync on their own, usually within about an hour</p><p class="said">Said it</p></div><p class="pts">+2 of 2<span class="wt">counts double</span></p></li><li class="full"><span class="ic" aria-hidden="true">✓</span><div><p>Winning bids come across once they’re paid</p><p class="said">Said it</p></div><p class="pts">+1 of 1<span class="wt">counts once</span></p></li><li class="full"><span class="ic" aria-hidden="true">✓</span><div><p>The auction item list itself isn’t sent</p><p class="said">Said it</p></div><p class="pts">+1 of 1<span class="wt">counts once</span></p></li><li class="part"><span class="ic" aria-hidden="true">½</span><div><p>Only paid purchases are sent</p><p class="said">Said purchases are sent, not that they must be paid</p></div><p class="pts">+0.5 of 1<span class="wt">counts once</span></p></li></ol><div class="total"><p class="big num">90</p><p class="said">of 100</p><p class="num" style="margin-top:6px">4.5 of 5 points</p></div></div><p class="rule">A fact stated in full earns its points, one partly stated earns half, and one left out earns nothing. Each statement that doesn’t hold up takes off 10 points.</p></div></div></figure>
+<figure class="fig island"><div data-island="how-a-corrected-answer-is-scored"><noscript><p>This graphic is drawn by a script. Turn on JavaScript to see it.</p></noscript></div></figure>
 <p>A grader like that is easy to make too generous and ours was. Several times an unclear case was settled in the agent's favor and each one raised the score. Now when two verdicts are both defensible the grader gives the lower one. When it's unclear whether the agent could have found an answer, we assume it could have. Many threads end without anyone confirming the reply and those can't be scored. We still count every conversation under exactly one outcome and publish all of them beside the score.</p>
-<figure class="fig"><style>
-.ng-out .obar{display:flex;height:28px;border-radius:8px;overflow:hidden;margin-top:16px;gap:2px;background:var(--slot)}
-.ng-out .obar span{display:block;height:100%}
-.ng-out .sc{margin-top:16px;font-weight:600}
-.ng-out ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
-@media(min-width:640px){.ng-out ul{grid-template-columns:1fr 1fr;column-gap:24px}}
-.ng-out li{display:grid;grid-template-columns:14px 1fr auto;gap:10px;align-items:baseline}
-.ng-out .sw{width:12px;height:12px;border-radius:50%;transform:translateY(1px)}
-.ng-out .how{display:block;color:var(--muted);font-size:.85rem}
-.ng-out .ct{font-weight:600;font-variant-numeric:tabular-nums}
-</style><style>
-.ng{font-family:var(--ui);color:var(--fg);font-size:1rem;line-height:1.5}
-.ng *{box-sizing:border-box;min-width:0}
-.ng p{font-size:inherit;line-height:inherit;color:inherit;margin:0}
-.ng .panel{background:var(--slot);border-radius:16px;padding:clamp(16px,4vw,28px)}
-.ng .kick{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--muted)}
-.ng .ttl{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,3.6vw,1.4rem);line-height:1.25;margin-top:4px;text-wrap:balance}
-.ng .sub{color:var(--muted);margin-top:6px}
-.ng .asof{font-size:.8rem;color:var(--muted);text-align:right;margin-top:8px}
-.ng .num{font-variant-numeric:tabular-nums}
-</style><div class="ng ng-out" role="figure" aria-label="Every conversation in exactly one outcome, and whether it counts toward the score."><div class="panel"><p class=kick>Every conversation, counted once</p><p class="ttl">494 conversations, each in exactly one outcome</p><p class=sub>Only answers the product team approved or corrected are scored. Nothing else counts for or against Ask Product.</p><p class="sc num">Scored: 195 conversations · agent score 84.6</p><div class="obar" aria-hidden="true"><span style="flex:132;background:#a4275e" title="Approved as given: 132"></span><span style="flex:63;background:#d77fa6" title="Corrected: 63"></span><span style="flex:60;background:#8f9cc4" title="Passed to the team: 60"></span><span style="flex:93;background:#f0644e" title="Couldn’t have known: 93"></span><span style="flex:10;background:#d89a2b" title="Flagged, waiting for the right answer: 10"></span><span style="flex:129;background:#b9b8c2" title="Nobody confirmed: 129"></span><span style="flex:7;background:#dcdbe2" title="Still being graded: 7"></span></div><ul><li><span class="sw" style="background:#a4275e"></span><p>Approved as given<span class="how">Scores 100</span></p><span class="ct">132</span></li><li><span class="sw" style="background:#d77fa6"></span><p>Corrected<span class="how">Scored by how close it came</span></p><span class="ct">63</span></li><li><span class="sw" style="background:#8f9cc4"></span><p>Passed to the team<span class="how">Not scored</span></p><span class="ct">60</span></li><li><span class="sw" style="background:#f0644e"></span><p>Couldn’t have known<span class="how">Not scored</span></p><span class="ct">93</span></li><li><span class="sw" style="background:#d89a2b"></span><p>Flagged, waiting for the right answer<span class="how">Not scored</span></p><span class="ct">10</span></li><li><span class="sw" style="background:#b9b8c2"></span><p>Nobody confirmed<span class="how">Not scored</span></p><span class="ct">129</span></li><li><span class="sw" style="background:#dcdbe2"></span><p>Still being graded<span class="how">Not scored yet</span></p><span class="ct">7</span></li></ul></div><p class="asof">As of Dec 4, 2026</p></div></figure>
+<figure class="fig island"><div data-island="outcomes-bar"><noscript><p>This graphic is drawn by a script. Turn on JavaScript to see it.</p></noscript></div></figure>
 <h3>Turning misses into changes</h3>
 <p>Every graded miss then goes to a learning loop. For each reply Ask Product keeps a trace that records every search it ran and everything it read. A diagnosis agent compares that trace with the right answer to find where the miss happened. The search may have looked in the wrong place or ranked the right result too low. It may have found the right result and left it out of the reply. The cause decides the change. A coding agent writes that change as a pull request.</p>
 <p>The loop works under rules it can't change. The reviewer's answer becomes a test case before any fix is written. A fix counts only if the original question now gets the right answer and every existing test still passes. The agent writing the fix can't touch the tests, the graders or the loop itself. Releasing to production is still a person's decision.</p>
-<figure class="fig"><style>
-.ng-wheel .loop{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;counter-reset:s}
-@media(min-width:720px){.ng-wheel .loop{grid-template-columns:repeat(4,1fr)}}
-.ng-wheel .loop li{background:var(--card);border-radius:12px;padding:12px;border-top:3px solid var(--rule)}
-.ng-wheel .loop li.people{border-top-color:var(--accent)}
-.ng-wheel .loop b{display:block;font-family:var(--display);font-weight:600}
-.ng-wheel .loop span{color:var(--muted);font-size:.92rem}
-.ng-wheel .who{color:var(--muted);font-size:.8rem;margin-top:6px}
-.ng-wheel .saved{margin-top:10px;text-align:center;color:var(--muted);font-size:.92rem}
-.ng-wheel .gap{margin:16px 0 8px;font-weight:600}
-.ng-wheel .eng{display:grid;gap:10px}
-@media(min-width:720px){.ng-wheel .eng{grid-template-columns:1fr 1fr}}
-.ng-wheel .e{border:1.5px solid var(--accent);border-radius:12px;padding:14px;background:var(--card)}
-.ng-wheel .e .k{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600}
-.ng-wheel .e b{display:block;font-family:var(--display);font-weight:600;font-size:1.05rem;margin-top:2px}
-.ng-wheel .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.ng-wheel .chips span{background:var(--slot);border-radius:8px;padding:3px 10px;font-size:.88rem}
-.ng-wheel .ret{margin-top:12px;color:var(--accent);font-weight:600}
-</style><style>
-.ng{font-family:var(--ui);color:var(--fg);font-size:1rem;line-height:1.5}
-.ng *{box-sizing:border-box;min-width:0}
-.ng p{font-size:inherit;line-height:inherit;color:inherit;margin:0}
-.ng .panel{background:var(--slot);border-radius:16px;padding:clamp(16px,4vw,28px)}
-.ng .kick{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--muted)}
-.ng .ttl{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,3.6vw,1.4rem);line-height:1.25;margin-top:4px;text-wrap:balance}
-.ng .sub{color:var(--muted);margin-top:6px}
-.ng .asof{font-size:.8rem;color:var(--muted);text-align:right;margin-top:8px}
-.ng .num{font-variant-numeric:tabular-nums}
-</style><div class="ng ng-wheel" role="figure" aria-label="The learning loop: a question is asked, answered, reviewed and graded, and each gap becomes a pull request or a knowledge ticket."><div class="panel"><p class=kick>How it learns</p><p class="ttl">The learning loop</p><ol class="loop"><li class="people"><b>1. Question asked</b><span>in Slack</span><p class="who">People</p></li><li class="ask"><b>2. Answered</b><span>with its sources</span><p class="who">Ask Product</p></li><li class="people"><b>3. People respond</b><span>approve or correct</span><p class="who">People</p></li><li class="ask"><b>4. Graded</b><span>scored</span><p class="who">Ask Product</p></li></ol><p class="saved">Every approved or corrected answer is saved and reused on a match.</p><p class="gap">When grading finds a gap</p><div class="eng"><div class="e"><p class="k">It improves itself</p><b>Opens a pull request</b><p>A coding agent improves how it searches and answers.</p><div class="chips"><span>Finds the cause</span><span>Writes the fix</span><span>A test proves it</span><span>Re-asked after release</span></div></div><div class="e"><p class="k">It asks for what it can’t reach</p><b>Opens a knowledge ticket</b><p>For the people who hold what Ask Product can’t reach yet.</p><div class="chips"><span>Team knowledge</span><span>Business decisions</span><span>A customer’s account</span><span>Other tools</span></div></div></div><p class="ret">↻ The next question meets a smarter Ask Product</p></div></div></figure>
 <h3>Writing down what only people knew</h3>
 <p>Some misses aren't the agent's to fix. The answer lived in a teammate's experience, a business decision, one customer's account or a tool Ask Product can't search. For those, Ask Product records where the answer lived. Then we open a ticket asking the people who hold that knowledge to write it down where the agent and everyone else can read it.</p>
-<figure class="fig"><style>
-.ng-lived ol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px}
-.ng-lived .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-.ng-lived .ct{font-family:var(--display);font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums}
-.ng-lived .track{height:10px;border-radius:5px;background:var(--rule);margin-top:6px;overflow:hidden}
-.ng-lived .track span{display:block;height:100%;border-radius:5px;background:var(--accent)}
-.ng-lived .note{color:var(--muted);font-size:.92rem;margin-top:16px}
-</style><style>
-.ng{font-family:var(--ui);color:var(--fg);font-size:1rem;line-height:1.5}
-.ng *{box-sizing:border-box;min-width:0}
-.ng p{font-size:inherit;line-height:inherit;color:inherit;margin:0}
-.ng .panel{background:var(--slot);border-radius:16px;padding:clamp(16px,4vw,28px)}
-.ng .kick{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--muted)}
-.ng .ttl{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,3.6vw,1.4rem);line-height:1.25;margin-top:4px;text-wrap:balance}
-.ng .sub{color:var(--muted);margin-top:6px}
-.ng .asof{font-size:.8rem;color:var(--muted);text-align:right;margin-top:8px}
-.ng .num{font-variant-numeric:tabular-nums}
-</style><div class="ng ng-lived" role="figure" aria-label="Where the answer lived for the questions Ask Product couldn&#x27;t have known."><div class="panel"><p class=kick>Couldn’t have known</p><p class="ttl">Where the answer lived</p><p class=sub>93 questions</p><ol><li><div class="row"><p>Known from a teammate’s experience</p><span class="ct">52</span></div><div class="track"><span style="width:100.0%"></span></div></li><li><div class="row"><p>A business decision</p><span class="ct">23</span></div><div class="track"><span style="width:44.2%"></span></div></li><li><div class="row"><p>In a tool Ask Product can’t see</p><span class="ct">12</span></div><div class="track"><span style="width:23.1%"></span></div></li><li><div class="row"><p>One customer’s account</p><span class="ct">5</span></div><div class="track"><span style="width:9.6%"></span></div></li><li><div class="row"><p>Changed recently</p><span class="ct">1</span></div><div class="track"><span style="width:1.9%"></span></div></li></ol><p class="note">“Known from a teammate’s experience” means a teammate’s correction had the right answer, and nothing Ask Product searches contains it. Where someone in the thread said where the answer came from, that is the reason recorded. Otherwise it is a best guess from the kind of answer it was.</p></div><p class="asof">As of Dec 4, 2026</p></div></figure>
+<figure class="fig island"><div data-island="where-the-answer-lived"><noscript><p>This graphic is drawn by a script. Turn on JavaScript to see it.</p></noscript></div></figure>
 <h2>What it has done so far</h2>
 <p>Every Monday Ask Product posts the week's numbers in Slack so the whole company sees what the product team sees.</p>
-<figure class="fig"><style>
-.ng-perf .cards{display:grid;gap:12px}
-@media(min-width:720px){.ng-perf .cards{grid-template-columns:repeat(3,1fr)}}
-.ng-perf .card{background:var(--slot);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px}
-.ng-perf .big{font-family:var(--display);font-weight:700;font-size:clamp(2.4rem,9vw,3rem);line-height:1;font-variant-numeric:tabular-nums}
-.ng-perf .big small{font-family:var(--ui);font-size:.9rem;font-weight:600;color:var(--muted);margin-left:6px}
-.ng-perf .lb{font-family:var(--display);font-weight:600;font-size:1.1rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.ng-perf .tag{font-family:var(--ui);font-size:.78rem;font-weight:600;background:#d89a2b;color:#2d2c3e;border-radius:6px;padding:1px 8px}
-.ng-perf .cp{color:color-mix(in oklab,var(--fg) 85%,transparent);font-size:.95rem}
-.ng-perf .src{margin-top:auto;border-top:1px solid var(--rule);padding-top:10px;color:var(--muted);font-size:.88rem}
-</style><style>
-.ng{font-family:var(--ui);color:var(--fg);font-size:1rem;line-height:1.5}
-.ng *{box-sizing:border-box;min-width:0}
-.ng p{font-size:inherit;line-height:inherit;color:inherit;margin:0}
-.ng .panel{background:var(--slot);border-radius:16px;padding:clamp(16px,4vw,28px)}
-.ng .kick{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--muted)}
-.ng .ttl{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,3.6vw,1.4rem);line-height:1.25;margin-top:4px;text-wrap:balance}
-.ng .sub{color:var(--muted);margin-top:6px}
-.ng .asof{font-size:.8rem;color:var(--muted);text-align:right;margin-top:8px}
-.ng .num{font-variant-numeric:tabular-nums}
-</style><div class="ng ng-perf" role="figure" aria-label="Questions answered, hours saved and the agent score."><div class="cards"><div class="card"><p class="big">507</p><p class="lb">Questions asked</p><p class="cp">Product questions from people across momoGood, asked in a Slack channel and handled by Ask Product.</p><p class="src">Every question and follow-up asked in the channel.</p></div><div class="card"><p class="big">145.1</p><p class="lb">Hours saved<span class=tag>Estimate</span></p><p class="cp">129 answers saved someone the search. Each one saves the 70 minutes it takes to find an answer by hand, less 2.5 minutes to check it.</p><p class="src">An estimate. An answer a reviewer changed isn’t counted.</p></div><div class="card"><p class="big">84.6<small>of 100</small></p><p class="lb">Agent score</p><p class="cp">How close Ask Product came, across the 195 conversations a reviewer approved or corrected.</p><p class="src">Graded from reviewers’ approvals and corrections in Slack.</p></div></div><p class="asof">As of Dec 4, 2026</p></div></figure>
+<figure class="fig island"><div data-island="how-it-performs"><noscript><p>This graphic is drawn by a script. Turn on JavaScript to see it.</p></noscript></div></figure>
 <figure class="fig"><style>
 .mg{font-family:var(--ui);color:var(--fg)}
 .mg-panel{background:var(--slot);border-radius:16px;padding:20px 20px 16px}

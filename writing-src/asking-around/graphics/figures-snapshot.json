@@ -1,0 +1,194 @@
+{
+ "generatedAt": "2026-12-04T23:02:45.900Z",
+ "page": {
+  "asOf": "2026-12-04T23:02:45.900Z",
+  "questionsAnswered": 507,
+  "hoursSaved": {
+   "total": 145.1,
+   "answersSavingTime": 129,
+   "manualMinutesPerQuestion": 70,
+   "reviewMinutesPerAnswer": 2.5,
+   "byLine": [
+    {
+     "id": "events",
+     "label": "Events & Auctions",
+     "hours": 82.1
+    },
+    {
+     "id": "messaging",
+     "label": "Messaging",
+     "hours": 49.5
+    },
+    {
+     "id": "unclear",
+     "label": "Not identified",
+     "hours": 12.4
+    },
+    {
+     "id": "unrecorded",
+     "label": "Not recorded",
+     "hours": 1.1
+    }
+   ]
+  },
+  "agentScore": {
+   "score": 84.6,
+   "scored": 195
+  },
+  "outcomes": {
+   "total": 494,
+   "rows": [
+    {
+     "id": "approved",
+     "label": "Approved as given",
+     "scored": true,
+     "how": "Scores 100",
+     "count": 132
+    },
+    {
+     "id": "corrected",
+     "label": "Corrected",
+     "scored": true,
+     "how": "Scored by how close it came",
+     "count": 63
+    },
+    {
+     "id": "handoff",
+     "label": "Passed to the team",
+     "scored": false,
+     "how": "Not scored",
+     "count": 60
+    },
+    {
+     "id": "outOfReach",
+     "label": "Couldn’t have known",
+     "scored": false,
+     "how": "Not scored",
+     "count": 93
+    },
+    {
+     "id": "rejected",
+     "label": "Flagged, waiting for the right answer",
+     "scored": false,
+     "how": "Not scored",
+     "count": 10
+    },
+    {
+     "id": "unconfirmed",
+     "label": "Nobody confirmed",
+     "scored": false,
+     "how": "Not scored",
+     "count": 129
+    },
+    {
+     "id": "checking",
+     "label": "Still being graded",
+     "scored": false,
+     "how": "Not scored yet",
+     "count": 7
+    }
+   ]
+  },
+  "outOfReach": {
+   "total": 93,
+   "stated": null,
+   "reasons": [
+    {
+     "id": "team_knowledge",
+     "label": "Known from a teammate's experience",
+     "count": 52
+    },
+    {
+     "id": "business_decision",
+     "label": "A business decision",
+     "count": 23
+    },
+    {
+     "id": "other_tool",
+     "label": "In a tool Ask Product can’t see",
+     "count": 12
+    },
+    {
+     "id": "customer_account",
+     "label": "One customer’s account",
+     "count": 5
+    },
+    {
+     "id": "changed_recently",
+     "label": "Changed recently",
+     "count": 1
+    }
+   ]
+  }
+ },
+ "outcomeRows": [
+  {
+   "id": "approved",
+   "label": "Approved as given",
+   "scored": true,
+   "how": "Scores 100",
+   "kinds": [
+    "approved_as_given"
+   ]
+  },
+  {
+   "id": "corrected",
+   "label": "Corrected",
+   "scored": true,
+   "how": "Scored by how close it came",
+   "kinds": [
+    "closeness_judged"
+   ]
+  },
+  {
+   "id": "handoff",
+   "label": "Passed to the team",
+   "scored": false,
+   "how": "Not scored",
+   "kinds": [
+    "pure_hand_off"
+   ]
+  },
+  {
+   "id": "outOfReach",
+   "label": "Couldn’t have known",
+   "scored": false,
+   "how": "Not scored",
+   "kinds": [
+    "out_of_reach"
+   ]
+  },
+  {
+   "id": "rejected",
+   "label": "Flagged, waiting for the right answer",
+   "scored": false,
+   "how": "Not scored",
+   "kinds": [
+    "rejected_no_answer"
+   ]
+  },
+  {
+   "id": "unconfirmed",
+   "label": "Nobody confirmed",
+   "scored": false,
+   "how": "Not scored",
+   "kinds": [
+    "not_reviewed",
+    "thread_answer",
+    "earlier_grade_only",
+    "closeness_not_scored"
+   ]
+  },
+  {
+   "id": "checking",
+   "label": "Still being graded",
+   "scored": false,
+   "how": "Not scored yet",
+   "kinds": [
+    "not_checked",
+    "closeness_reach_unchecked",
+    "closeness_old_rule"
+   ]
+  }
+ ]
+}

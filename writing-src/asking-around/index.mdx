@@ -1,0 +1,107 @@
+---
+title: "Asking Around in All the Right Places"
+subtitle: "How answering product questions became a learning system that grows with our people"
+author: Jonathan Granger
+publisher: momoGood
+status: published
+published: 2026-12-04
+audience: external
+sources:
+  - https://proto.momogood.com/ask-product
+  - tatango/mastra src/mastra/agents/ask-product-agent.ts
+  - tatango/mastra docs/ask-product-agent.md
+  - tatango/mastra docs/index-health-schedules.md
+  - tatango/mastra docs/index-health-runbook.md
+  - tatango/mastra docs/askproduct-review-repair.md
+  - tatango/mastra scripts/askproduct-loop/
+  - tatango/mastra src/services/evaluation/
+  - tatango/mastra docs/ask-product-scoring-rubric.md
+---
+
+momoGood builds a giving platform for nonprofits that brings together momoGood Messaging, Events & Auctions and workplace giving. We grew through acquisition and nobody knew the combined product end to end. Knowledge sat in our code, in our tickets and with the people who built each product. The documentation didn't always match what the product did. Questions often went by direct message to whoever might know. Whoever asked got an answer. The next person with the same question had to ask again.
+
+So we built Ask Product. It's an AI agent that answers our employees' questions about how our products work. People ask in their own words in a Slack channel and it replies in the thread with the sources it used. It first checks the answers our product team has already confirmed. Then it searches the product documents we keep with our tickets, our guides to features and integrations, and the documentation and code behind each product. Most of its answers come from the code.
+
+{/* GRAPHIC: Slack film (momoProto ask-product-guide/hero-film.tsx, HeroFilm). Real threads from the channel, anonymized, played as Slack scenes. */}
+
+The agent was the first thing we built. Its answers are only as good as what it can search, so we built a system that keeps those sources current. Most importantly we built a learning system that runs both ways. Everyone who reads a reply learns how our products work. The product team confirms and corrects what the agent found and adds what was never written down.
+
+{/* GRAPHIC: The learning flywheel (momoProto ask-product-guide/learning-flywheel.tsx, LearningFlywheel). Animated, no data. */}
+
+## The agent
+
+Ask Product starts with what our product team has already confirmed. Every reply they approve or correct is saved. A new question is matched against those saved answers by meaning so the same question in different words still finds them. A strong match posts right away. A question about one of our integrations goes first to that integration's own guide.
+
+When nothing saved fits, Ask Product works out which product the question is about. Then it searches the code, the documentation and the product documents kept with our tickets at the same time. It writes a reply from what it found and searches again when something is missing. A separate review reads the draft before it posts. A draft the review has doubts about still posts so nobody is kept waiting. It's marked for review and the product team is tagged.
+
+{/* GRAPHIC: The answer path (momoProto ask-product-guide/how-path.tsx, AnswerPath). Animated, no data. */}
+
+### Reading the code and weighing the documents
+
+Most of Ask Product's answers come from our code. The code is what our products actually run and it's often more current than anything written about them. Ask Product searches the code behind each product and reads it to understand how the product behaves. Then it explains what it found in plain product language. The reply never includes code or file names.
+
+Documents need more care. The documents our product team keeps with our tickets range from finished product guides to release notes, early specs and meeting notes. They don't all deserve the same trust. Ask Product weighs each one by the kind of document it is. It cites a curated product guide directly and uses release notes to confirm that a feature exists and when it arrived. A spec may describe something we planned and never built. When a spec reads like a proposal, Ask Product says so and points the person to the product team. It never cites meeting notes as product facts. It also treats sections marked as future work or out of scope as plans even when the rest of the document describes what's live.
+
+### Leaving decisions to people
+
+Some questions depend on decisions rather than documents. An agent shouldn't guess at a decision. Questions about the roadmap, timelines or pricing go to the product team in the thread. Customer accounts are private and Ask Product never shares details of one. It will still explain how the product works for that customer. Legal questions need a lawyer. On legal and compliance questions it describes how the product behaves and recommends legal counsel.
+
+Partial answers follow the same idea. Sometimes a question asks several things and our sources settle only some of them. Ask Product answers those parts and names the ones it couldn't confirm. When it finds nothing relevant at all, it hands the question to the team and says what it looked for.
+
+## Keeping its sources current
+
+We keep our own index of the code and documentation behind momoGood Messaging and Events & Auctions. It updates every time an engineer pushes a change.
+
+Keeping the index current took a system of its own. A change that fails to reach the index is retried. Any file still behind is repaired every hour. Another check watches how far each repository's index trails the code. Every night a set of questions with known answers tests whether search still finds the right files as well as it did on recent nights. Daily checks look for records that don't agree with each other. When any of these finds a problem, an alert posts in Slack with a link to the steps for fixing it.
+
+Documents age as well. When a reply cites a source nobody has refreshed in months, it tells the reader to confirm with the product team. When someone updates a document, Ask Product reads the new version the next time it searches. Even the team's reviews are checked. A repair job compares what reviewers did in Slack with what we recorded and adds back any approval or correction that went unrecorded.
+
+## Learning together
+
+The decision that shaped everything else was giving the product team the final word in the thread where the question was asked. Every reply shows its sources and which product it answered for. It says in plain words whether the team has approved it. They can approve it with a check mark, correct it, trim it or add what it missed. Whatever they settle on is saved. That's what Ask Product gives the next time the question comes up.
+
+{/* GRAPHIC: "How the team answers back" (momoProto ask-product-guide/answer-card-replies.tsx, AnswerReplies). Static. */}
+
+Ask Product doesn't learn from conversations on its own. It saves only what someone on the team approved, corrected, trimmed or added to. Nothing becomes a saved answer unless a person who knows the product put it there.
+
+### Grading against the team's answers
+
+The team's corrections are also how we grade Ask Product. We keep a set of test questions we wrote ourselves. It catches any change that breaks something we already knew to check. It can't show how the agent handles the questions people actually bring. So the live grade uses the team's approval or correction as the answer key. It runs a few minutes after a thread's last reply.
+
+A corrected reply is rarely all wrong. A grading model splits the correction into its separate facts and looks for each one in Ask Product's reply. The main point counts more than the details. Before scoring, it searches our sources for every fact the reply left out. A fact no search could have found doesn't count against the agent.
+
+{/* GRAPHIC: How a corrected answer is scored (momoProto ask-product-guide/grading-example.tsx, ScoringExample). Animated, no data. */}
+
+A grader like that is easy to make too generous and ours was. Several times an unclear case was settled in the agent's favor and each one raised the score. Now when two verdicts are both defensible the grader gives the lower one. When it's unclear whether the agent could have found an answer, we assume it could have. Many threads end without anyone confirming the reply and those can't be scored. We still count every conversation under exactly one outcome and publish all of them beside the score.
+
+{/* GRAPHIC: Outcomes bar (momoProto ask-product-guide/grading-outcomes.tsx, OutcomeBar). SNAPSHOT from /api/ask-product-stats. */}
+
+### Turning misses into changes
+
+Every graded miss then goes to a learning loop. For each reply Ask Product keeps a trace that records every search it ran and everything it read. A diagnosis agent compares that trace with the right answer to find where the miss happened. The search may have looked in the wrong place or ranked the right result too low. It may have found the right result and left it out of the reply. The cause decides the change. A coding agent writes that change as a pull request.
+
+The loop works under rules it can't change. The reviewer's answer becomes a test case before any fix is written. A fix counts only if the original question now gets the right answer and every existing test still passes. The agent writing the fix can't touch the tests, the graders or the loop itself. Releasing to production is still a person's decision.
+
+### Writing down what only people knew
+
+Some misses aren't the agent's to fix. The answer lived in a teammate's experience, a business decision, one customer's account or a tool Ask Product can't search. For those, Ask Product records where the answer lived. Then we open a ticket asking the people who hold that knowledge to write it down where the agent and everyone else can read it.
+
+{/* GRAPHIC: Where the answer lived (momoProto ask-product-guide/knowledge-map.tsx, AskProductKnowledgeMap). SNAPSHOT from /api/ask-product-stats. */}
+
+## What it has done so far
+
+Every Monday Ask Product posts the week's numbers in Slack so the whole company sees what the product team sees.
+
+{/* GRAPHIC: How it performs (momoProto ask-product-guide/numbers.tsx). Questions answered, estimated hours saved and the agent score. SNAPSHOT from /api/ask-product-stats. */}
+
+{/* GRAPHIC: Over time (/api/ask-product-stats monthlyTrend). Questions answered and agent score by month, as two panels. SNAPSHOT from /api/ask-product-stats. */}
+
+## What we learned
+
+We set out to build an agent that answers product questions. What we ended up with is a learning system, and the agent is only one part of it. The index keeps what it searches current. The team's reviews in the thread decide what's right. The grading and the loop turn every miss into a change.
+
+A single correction does more work than anything else in that system. It becomes the saved answer, the grading key and a test case. It also teaches everyone who reads the thread.
+
+Every shortcut we found in our own grading flattered the agent. We wrote a rule against it, and that rule is why we post the score to the whole company every Monday.
+
+When we started, the answer to a product question lived with whoever happened to know it. Now it lives in the thread where everyone can find it. Ask Product learns from our people and our people learn from Ask Product. The questions it can't answer show us what we never wrote down. Every answer we write down is one the next person won't have to ask for.
