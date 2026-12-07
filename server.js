@@ -159,7 +159,10 @@ function serveFile(req, res, filePath) {
   fs.createReadStream(filePath).pipe(res);
 }
 
-function trackBookVisit(req, res) {
+function trackBookVisit(req, res, article = false) {
+  const originAllowed = req.headers.origin === "https://jgranger.github.io";
+  if (article && !originAllowed) { res.writeHead(403); res.end(); return; }
+  if (article) res.setHeader("Access-Control-Allow-Origin", "https://jgranger.github.io");
   if (!BOOK_PUBLIC || req.method !== "POST") {
     res.writeHead(404);
     res.end();
@@ -175,7 +178,7 @@ function trackBookVisit(req, res) {
       matchingOrigin = false;
     }
   }
-  if (!host || !matchingOrigin) {
+  if (!host || (!article && !matchingOrigin)) {
     res.writeHead(403);
     res.end();
     return;
@@ -196,14 +199,15 @@ function trackBookVisit(req, res) {
     }
     const pathname = typeof payload.path === "string" ? payload.path : "";
     const validPath = /^\/$|^\/(book\/[a-z0-9-]+|for-the-users|dedication|acknowledgments|about|citations)\/?$/.test(pathname);
-    if (!validPath) {
+    if (article ? pathname !== "/writing/asking-around/" && pathname !== "/writing/asking-around" : !validPath) {
       res.writeHead(400);
       res.end();
       return;
     }
     const cookies = parseCookies(req.headers.cookie);
-    const previous = cookies[VISITOR_COOKIE];
+    const previous = article ? payload.visitor : cookies[VISITOR_COOKIE];
     const returning = typeof previous === "string" && /^[0-9a-f]{32}$/.test(previous);
+    if (article && !returning) { res.writeHead(400); res.end(); return; }
     const visitor = returning ? previous : crypto.randomBytes(16).toString("hex");
     const visitorHash = crypto.createHash("sha256").update(visitor).digest("hex").slice(0, 24);
     const source = typeof payload.source === "string" && /^[a-z0-9.-]{1,100}$/.test(payload.source)
@@ -215,10 +219,11 @@ function trackBookVisit(req, res) {
       const location = await resolveVisitorLocation(ip);
       stats = await saveAnalyticsVisit({
         visitor: visitorHash,
-        path: pathname,
+        path: article ? "/writing/asking-around/" : pathname,
+        namespace: article ? "agentic-journey-articles" : "agentic-journey",
         source,
         day: new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" }),
-        ip,
+        ip: article ? "" : ip,
         location,
         device,
         language: typeof payload.language === "string" ? payload.language.slice(0, 35) : "",
@@ -230,7 +235,7 @@ function trackBookVisit(req, res) {
       res.end();
       return;
     }
-    console.log("BOOK_VISIT_PERSISTED " + JSON.stringify({
+    console.log((article ? "ARTICLE_VISIT_PERSISTED " : "BOOK_VISIT_PERSISTED ") + JSON.stringify({
       visitor: visitorHash,
       newVisitor: stats.first === 1,
       path: pathname,
@@ -249,7 +254,7 @@ function trackBookVisit(req, res) {
       at: new Date().toISOString(),
     }));
     const headers = { "Cache-Control": "no-store" };
-    if (!returning) {
+    if (!article && !returning) {
       headers["Set-Cookie"] = `${VISITOR_COOKIE}=${visitor}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${VISITOR_AGE_SECONDS}`;
     }
     res.writeHead(204, headers);
@@ -259,6 +264,10 @@ function trackBookVisit(req, res) {
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
+  if (url.pathname === "/__article_visit") {
+    trackBookVisit(req, res, true);
+    return;
+  }
   if (url.pathname === "/__book_visit") {
     trackBookVisit(req, res);
     return;

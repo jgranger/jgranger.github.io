@@ -178,8 +178,9 @@ def publish(src: str, graphics_dir: str, url: str) -> str:
     mast = ('<header class="mast"><div><a class="who" href="../">Jonathan Granger</a>'
             '<nav><a href="../">Writing</a><a href="https://agentic-journey-content.onrender.com">Agentic Journey</a></nav>'
             '</div></header>')
+    tracking = "<script>\n(() => {\n  if (navigator.globalPrivacyControl || navigator.doNotTrack === \"1\") return;\n  let visitor;\n  try {\n    visitor = localStorage.getItem(\"aj_article_visitor\");\n    if (!/^[0-9a-f]{32}$/.test(visitor || \"\")) {\n      visitor = Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, \"0\")).join(\"\");\n      localStorage.setItem(\"aj_article_visitor\", visitor);\n    }\n  } catch { return; }\n  let source = \"direct\";\n  try {\n    if (document.referrer) source = new URL(document.referrer).hostname.toLowerCase().replace(/[^a-z0-9.-]/g, \"\").slice(0, 100) || \"direct\";\n  } catch {}\n  const body = JSON.stringify({ visitor, source, path: location.pathname });\n  const send = () => fetch(\"https://agentic-journey-content.onrender.com/__article_visit\", {\n    method: \"POST\", body, keepalive: true, credentials: \"omit\",\n    headers: { \"Content-Type\": \"text/plain\" }\n  }).catch(() => {});\n  if (document.visibilityState === \"prerender\") document.addEventListener(\"visibilitychange\", send, { once: true });\n  else send();\n})();\n</script>" if url.rstrip("/").endswith("/writing/asking-around") else ""
     return ("<!doctype html>\n<html lang=\"en\">\n<head>\n" + meta + head + "</head>\n<body>\n"
-            + mast + "<article>" + body + "</body>\n</html>\n")
+            + mast + "<article>" + body + tracking + "</body>\n</html>\n")
 
 
 if __name__ == "__main__":

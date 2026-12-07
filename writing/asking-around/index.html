@@ -149,5 +149,29 @@ a { color: var(--cyan); }
 <p>A single correction does more work than anything else in that system. It becomes the saved answer, the grading key and a test case. It also teaches everyone who reads the thread.</p>
 <p>Every shortcut we found in our own grading flattered the agent. We wrote a rule against it, and that rule is why we post the score to the whole company every Monday.</p>
 <p>When we started, the answer to a product question lived with whoever happened to know it. Now it lives in the thread where everyone can find it. Ask Product learns from our people and our people learn from Ask Product. The questions it can't answer show us what we never wrote down. Every answer we write down is one the next person won't have to ask for.</p></article>
+<script>
+(() => {
+  if (navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+  let visitor;
+  try {
+    visitor = localStorage.getItem("aj_article_visitor");
+    if (!/^[0-9a-f]{32}$/.test(visitor || "")) {
+      visitor = Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2, "0")).join("");
+      localStorage.setItem("aj_article_visitor", visitor);
+    }
+  } catch { return; }
+  let source = "direct";
+  try {
+    if (document.referrer) source = new URL(document.referrer).hostname.toLowerCase().replace(/[^a-z0-9.-]/g, "").slice(0, 100) || "direct";
+  } catch {}
+  const body = JSON.stringify({ visitor, source, path: location.pathname });
+  const send = () => fetch("https://agentic-journey-content.onrender.com/__article_visit", {
+    method: "POST", body, keepalive: true, credentials: "omit",
+    headers: { "Content-Type": "text/plain" }
+  }).catch(() => {});
+  if (document.visibilityState === "prerender") document.addEventListener("visibilitychange", send, { once: true });
+  else send();
+})();
+</script>
 </body>
 </html>
