@@ -22,9 +22,9 @@ At [momoGood](https://www.momogood.com/), we build technology that helps nonprof
 
 The combination of Tatango and Givergy brought together years of engineering across independently developed products. The software behind those products embodies an enormous amount of business knowledge. Yet the ability to understand that software, and to translate what it does into information useful to the rest of the business, is a specialized skill.
 
-Consider the implications for a growing technology company. A salesperson needs to establish whether an integration supports a particular workflow. A customer success manager needs to explain why a feature behaves differently under certain conditions. An engineer needs to understand a product outside their area of expertise. In each case, a business decision depends on knowledge that is often already expressed in software.
+Consider what this means for the people responsible for bringing our products to market and supporting our customers. A salesperson needs to establish whether an integration supports a prospective customer's workflow. A marketing specialist needs to describe a product's capabilities accurately. A customer success manager needs to explain why a feature behaves differently under certain conditions. A product manager needs to establish what the software actually supports. In each case, the ability to do their work depends on knowledge that is often already expressed in software.
 
-We built Ask Product to make that knowledge accessible across the organization. From the beginning, its ability to search and reason about our code was central to its design. Most of the answers it produces come from the code itself.
+We built Ask Product for our colleagues in product, sales, marketing and customer success, giving them direct access to knowledge embedded in software without requiring them to read or interpret code. From the beginning, the ability to search and reason about our code was central to its design. Most of the answers it produces come from the code itself.
 
 What makes Ask Product particularly interesting is what happens after an answer is delivered. We have engineered a system in which the work of answering product questions generates the evidence necessary to improve how the system answers them.
 
@@ -58,7 +58,7 @@ This architecture allows us to invest intelligence where it is needed. A previou
 
 The distinction between searching documentation and reasoning about code is significant. Documentation describes a product. Software implements it. When an employee asks about the conditions under which an action occurs, the interaction between features or the behavior of an integration, the implementation often provides the strongest available evidence.
 
-Our code search makes that evidence accessible to the agent. Ask Product interprets the implementation and expresses its findings in product language. Its audience is the business, not necessarily the engineering team, so the answer does not expose code or file names.
+Our code search makes that evidence accessible to the agent. Ask Product interprets the implementation and expresses its findings in product language. The agent is designed for our product and commercial teams, so it communicates what the software does rather than exposing code or file names.
 
 The agent also needs to distinguish evidence of existing functionality from evidence of intended functionality. A release note, a curated product guide and an early specification do not carry the same authority. A specification might describe a feature that was never implemented. Even a specification for a released feature may include sections describing future work. Ask Product treats these distinctions explicitly rather than presenting every relevant search result as a statement of fact.
 
@@ -198,7 +198,7 @@ The December 4, 2026 performance snapshot records 507 questions answered and a m
 
 We publish these operational measures to the company each Monday. The business can see adoption and estimated time savings, while engineering and product can examine the outcomes and evaluated quality that inform the system's development.
 
-The value extends beyond the time required to answer a question. When a salesperson can establish the behavior of an integration without interrupting an engineer, or a customer success manager can investigate product functionality directly, the organization becomes less constrained by the availability of specialist expertise. The same code search capability also gives people a means of developing expertise across product lines.
+The value extends beyond the time required to answer a question. Sales can establish product capabilities during a customer conversation. Marketing can develop product messaging grounded in what the software actually does. Customer success can investigate product behavior directly, and product managers can establish existing functionality as they consider future development. These teams gain greater independence in their work, while engineers can devote more of their attention to developing the software.
 
 The monthly charts show changes in usage and evaluated performance. The movement in the score is not uniformly upward, and the December figures reflect only a partial month. That variation is useful information. A learning system needs visibility into regressions as much as it needs evidence of improvement.
 
