@@ -90,35 +90,93 @@ Our product team provides that judgment in the same interface where the question
 
 This is a direct mechanism for incorporating human expertise into the agent's operational knowledge. We do not depend on someone remembering a conversation or finding it again. Nor does the agent absorb everything said in Slack. Only explicitly validated product knowledge is eligible for the approved-answer store.
 
-The feedback also has a second purpose. It provides ground truth against which we can evaluate the original answer and determine whether the system should change.
+The feedback also has a second purpose, one that is central to the learning system: it establishes the reference against which we can evaluate the agent's work.
 
-### Evaluating the intelligence
+## Evaluation: engineering the learning signal
 
-A conventional regression suite tells us how an agent performs against questions we already know to ask. The business continually presents new questions, often exposing combinations of product behavior that would be difficult to anticipate in a test suite. We wanted those production interactions to inform our understanding of the agent's capabilities.
+The central engineering problem in a learning system is not simply how to produce an improvement. It is how to establish that an improvement is needed, what needs to change and whether the change actually made the system more capable. Each of those decisions depends on evaluation.
 
-When the product team reviews an answer, the system uses that review as the basis for an evaluation. A grading model decomposes a corrected answer into individual factual assertions, assigns greater significance to facts central to the question and assesses which were established by the original response.
+In conventional software we can often specify the expected result in advance. An agent answering questions in natural language presents a different problem. Two answers may express the same facts in entirely different ways. A response may establish the central point of a question while omitting an important qualification. It may be factually correct without being supported by the evidence the agent retrieved. A handoff to a product specialist may be the correct outcome, even when the agent produces no answer of its own.
 
-An omission requires further investigation. Before assigning a penalty, the evaluation system searches the available sources to determine whether the agent could reasonably have discovered the missing information. The distinction is consequential: a failure to use available evidence says something different about the intelligence of the system than a question whose answer was outside its reach.
+An evaluation system must distinguish among these outcomes if it is to provide a meaningful basis for improving the agent.
+
+### Evaluating real work
+
+Our regression suite measures performance against established expectations, but it cannot anticipate the full range of questions that arise in the course of running a business. The people using Ask Product continually introduce new cases drawn from actual customer needs, product behavior and operational experience.
+
+We use the product team's existing approvals and corrections as reference answers for evaluating those interactions. Human judgment enters the system through the normal course of work rather than through a separate exercise in labeling data. A single correction can therefore change what the agent knows and provide the evidence necessary to assess what it did before the correction.
+
+We evaluate an interaction as a whole, including follow-up answers, rather than count each message as an independent success or failure. This allows us to consider whether the agent ultimately resolved the question while retaining the evidence of how it got there. Where the information needed for an evaluation was not captured, the evaluation explicitly records that limitation.
+
+### Designing the rubric
+
+We established a principle for designing our evaluation criteria: two people with expertise in the product should be able to apply the same rubric independently and arrive at the same verdict. If the criteria cannot support that level of agreement, asking a model to apply them will not resolve the underlying ambiguity.
+
+We also separate the judgments that require intelligence from those that do not. Our rubric defines five deterministic dimensions and four model-graded dimensions. Product identification, response mode, team reachability, adherence to guardrails and persistence of the intended outcome are checked by code where the necessary evidence exists. Understanding the question, completeness of the answer, grounding in retrieved evidence and retrieval relevance require a model to exercise judgment.
+
+This separation matters both economically and epistemically. There is no advantage in asking a model to determine whether a record was persisted when software can inspect the record directly. Conversely, an exact string comparison cannot establish whether two differently worded answers convey the same business facts. We apply each form of evaluation to the kind of problem it can reliably resolve.
+
+The dimensions are deliberately independent. Correctness does not establish grounding. Finding the right evidence does not establish that the agent used it. A favorable content score cannot excuse a guardrail violation. We retain the individual results because the profile of an interaction tells us considerably more about the system than a single aggregate score.
+
+### Grading at the level of facts
+
+One of our most consequential changes was moving from a model's holistic judgment of answer completeness to an explicit accounting of the facts in the accepted answer.
+
+The evaluator identifies the material factual assertions in the reference answer and distinguishes the central fact from its supporting details. It then determines which facts the agent stated correctly. The model performs the semantic judgment, but deterministic code calculates the score. Under our current rubric, the central fact receives 60% of the weight when supporting facts are present, and those supporting facts share the remaining 40%. When there is only one material fact, it determines the entire completeness score.
+
+Consider an integration question whose accepted answer establishes that a synchronization is one-way, explains the direction of the synchronization and identifies when it runs. An agent that correctly establishes the central answer and one of the two supporting facts receives 80%. An answer that gets the central fact wrong cannot receive more than 40%, regardless of how many supporting details it includes.
 
 {/* GRAPHIC: How a corrected answer is scored (momoProto ask-product-guide/grading-example.tsx, ScoringExample). Animated, no data. */}
 
-We also learned that the evaluator needs to be held to a rigorous standard. Our grader had a tendency to resolve ambiguous cases in the agent's favor. Left unchecked, that behavior would give us an increasingly distorted understanding of the system we were trying to improve. We established conservative rules: when two grades are defensible, the lower one prevails, and when discoverability is uncertain, we assume the agent could have found the evidence.
+The benefit of this approach is not merely greater granularity. It makes the judgment inspectable. When a grade is disputed, we can examine the factual assertions the evaluator identified, the importance assigned to each and the evidence for its determination. We can distinguish a disagreement about a fact from a disagreement about the scoring rules themselves.
 
-A score without its population is equally misleading. Many production answers do not receive a human review and therefore cannot contribute a validated grade. We classify every conversation by outcome and report that distribution alongside the score, including handoffs, out-of-reach answers and unreviewed conversations.
+### Correctness, grounding and discoverability
+
+An answer can be correct for the wrong reason. If an agent asserts a product capability that happens to exist but its retrieved evidence does not establish that capability, we have no reason to believe it will be equally fortunate on the next question. Grounding is therefore evaluated independently of completeness.
+
+Retrieval relevance is a separate consideration. We assess whether the retrieved material could have contributed to a correct answer, including material the agent did not use. Evaluating retrieval against the answer the agent actually produced would conceal precisely the kind of failure we want to detect: relevant evidence was available but the agent failed to recognize its significance.
+
+Discoverability adds another dimension to our understanding of failure. When a product specialist supplies a fact the agent omitted, we investigate whether the information was available to the agent when it answered. We distinguish a genuinely inaccessible source from a search that failed to reach relevant material and from a source that was unavailable because of an operational failure. We also use source-indexing history to challenge claims that a repository was not yet within the agent's reach.
+
+A finding that the answer was inaccessible does not excuse fabrication. The agent remains responsible for how it handles uncertainty. A justified handoff can be the right outcome, whereas confidently asserting an unsupported answer remains a failure.
+
+These distinctions have direct engineering consequences. A search failure, an instruction that leads the model to disregard evidence and an unavailable source require different interventions. Treating them all as incorrect answers would tell us little about how to improve the system.
+
+### Evaluating the evaluator
+
+An evaluator in a learning system exercises considerable influence over the system's development. If it consistently misunderstands failures or rewards the wrong behavior, every improvement driven by its judgments risks moving the system in the wrong direction.
+
+We discovered a particularly important failure pattern in our own graders. In several different contexts, ambiguity was being resolved in the direction that improved the reported quality of the agent. A poor answer could be treated as ungradeable and disappear from the denominator. A check that did not apply could be counted as a pass. An unchallenged decision to deflect a question could be treated as evidence that the decision was correct.
+
+These were not failures of the answering agent. They were failures of the mechanism we had built to understand it.
+
+Our rubric now explicitly separates missing evidence from ambiguous judgment. If a required input is absent, the evaluator records that the dimension cannot be graded or does not apply. Once the necessary evidence is present, an uncomfortable verdict is not a reason to decline to score. Where two judgments remain defensible, we take the less favorable one. Silence from a human reviewer is not evidence of correctness.
+
+We also calibrate the evaluator against the product team's actual verdicts. Our calibration criteria include agreement in both the approval and correction directions, agreement adjusted for chance using Cohen's kappa, and a limit on excessive leniency in completeness judgments. Disagreements are retained for inspection.
+
+There are limits to what this establishes. The historical interactions informed the development of the rubric, so they do not constitute an independent test set. When an answer is approved unchanged, its own text serves as the reference for completeness. That comparison tests consistency with the accepted text rather than independent recognition of factual truth. We make those distinctions explicit because confidence in an evaluator must be proportionate to the evidence supporting it.
+
+### Understanding what the score represents
+
+Our December 4 snapshot contains 494 classified interactions. Of these, 132 were approved as given, 63 received graded assessments of their closeness to the accepted answer and 119 remained unreviewed. There were also 93 classified as out of reach and other outcomes, including handoffs and rejections.
 
 {/* GRAPHIC: Outcomes bar (momoProto ask-product-guide/grading-outcomes.tsx, OutcomeBar). SNAPSHOT from /api/ask-product-stats. */}
 
-Evaluation is not simply a reporting function. It determines where we invest engineering effort. The usefulness of the learning system depends on the quality of the signal it receives from its evaluator.
+The mean agent score of 84.6 across 195 scored conversations is therefore a measure of a defined population, not a claim that 84.6% of every answer the agent has ever delivered is correct. Publishing the outcomes alongside the score lets the business understand both measured performance and the limits of the measurement. As our evaluation criteria evolve, the rubric also calls for keeping grades calculated under incompatible rules separate.
 
-### From a failed answer to a software improvement
+### From evaluation to engineering improvement
 
-A graded failure initiates a different kind of work. Ask Product retains an execution trace containing its searches and retrieved evidence. A diagnosis agent examines this trace in light of the validated answer to determine why the original response fell short.
+A grade tells us what was achieved. It does not tell us how the agent should have achieved it. Our rubric deliberately avoids prescribing the execution path: an agent that reaches a correct, grounded answer by an unexpected route should not be penalized for deviating from an anticipated sequence of tool calls.
 
-Was the right repository searched? Was the relevant code retrieved but ranked too low? Did the agent receive the necessary evidence and fail to incorporate it into the answer? Each of these failures calls for a different engineering response.
+The path becomes valuable after evaluation. Ask Product captures its searches and the evidence they returned. A diagnosis agent can examine that record, investigate the corpus and reproduce the original question to establish where and why a failure occurred. Did the search never reach the right area? Was relevant material buried in noise? Did the model receive sufficient evidence and nevertheless produce an incomplete answer?
 
-A coding agent can use the diagnosis to implement a targeted improvement and submit it as a pull request. Before that work begins, the validated answer becomes a regression test. The proposed change must resolve the original failure and preserve established capabilities. The agent implementing the fix cannot modify its tests, its evaluator or the learning loop itself. Human review and release authority remain in place.
+Our diagnostic process calls for evidence of the root cause, including reproduction where possible. A repeated failure is not itself proof of a particular cause. When the evidence does not establish the cause, the proposed explanation remains a hypothesis. The diagnosis also groups failures by root cause, which allows us to address a systemic weakness rather than implement a separate fix for every question that exposed it.
 
-This is the mechanism through which operational experience becomes an input to software development. A question asked by someone in the business can expose a weakness in the system, generate an evaluation, establish a regression test and ultimately drive an improvement that benefits subsequent questions.
+A coding agent can translate an established diagnosis into a targeted software change and submit it for review. Before implementing the fix, the validated answer becomes a regression test. The proposed change must resolve the original failure without compromising established capabilities. The implementation agent cannot alter the tests, the evaluator or the mechanisms governing the learning loop. Release authority remains with people.
+
+The rubric extends this principle to diagnosis itself: a proposed fix embodies a prediction about how production performance will change, and that prediction should be checked after release. A successful diagnosis is not established merely by producing a plausible explanation or a passing pull request.
+
+This is where evaluation becomes a fundamental component of a learning system. It connects the work being performed to the engineering decisions that determine how that work will be performed in the future. The objective is not simply to correct the next occurrence of a particular question. It is to identify and improve the underlying capabilities on which the answers to many different questions depend.
 
 ### Learning where the system's reach ends
 
@@ -152,7 +210,7 @@ The long-term return on our engineering investment depends on whether improvemen
 
 Ask Product started with a business need: make the knowledge expressed in our software accessible to the people who need it. In solving that problem, we established an architecture for continuously improving the system that delivers that knowledge.
 
-The code index makes the software intelligible to the agent. Human validation establishes ground truth. Evaluation measures the quality of the agent's work. Diagnosis connects failures to their causes, and a governed development process turns those findings into improvements. Together, these capabilities form a learning system around a real business function.
+The code index makes the software intelligible to the agent. Human validation establishes a reference for evaluation. Evaluation distinguishes the capabilities that served the business well from those that need improvement. Diagnosis connects those findings to their causes, and a governed development process translates them into changes whose effects can be measured. Evaluation is what connects the experience of doing the work to the engineering of a more capable system.
 
 This is the principle we are carrying forward into every agent we build at momoGood. We consider how each agent will acquire the context necessary to perform its work, how we will establish the quality of that work, and how its operational experience can inform improvements to the system. We consider these questions part of the architecture, not activities to undertake after an agent has been deployed.
 
