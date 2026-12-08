@@ -19,13 +19,13 @@ sources:
 
 As AI agents assume responsibility for work inside a business, technology leaders face an architectural decision with implications well beyond the selection of a model. Can the organization establish the quality of the work its agents perform, identify what limits their performance and systematically improve their capabilities through operational experience? The answer determines whether an investment in AI delivers an isolated capability or establishes a foundation for continued improvement.
 
-At [momoGood](https://www.momogood.com/), we build technology that helps nonprofits raise money and engage their supporters. Our giving platform connects donor messaging, fundraising events and auctions, workplace giving and donor intelligence. To date, $2.4 billion has been raised through momoGood, our technology has served 3,200 nonprofits and organizations, and more than 20 billion donor messages have been delivered. Our platform has 191 live CRM integrations.
+At [momoGood](https://www.momogood.com/) we build technology that helps nonprofits raise money and engage their supporters. Our giving platform connects donor messaging, fundraising events and auctions, workplace giving and donor intelligence. To date $2.4 billion has been raised through momoGood. Our technology has served 3,200 nonprofits and organizations and delivered more than 20 billion donor messages. Our platform has 191 live CRM integrations.
 
 The combination of Tatango and Givergy brought together years of engineering across independently developed products. The software behind those products embodies an enormous amount of business knowledge. Yet the ability to understand that software and to translate what it does into information useful to the rest of the business is a specialized skill.
 
-Consider what this means for the people responsible for bringing our products to market and supporting our customers. A salesperson needs to establish whether an integration supports a prospective customer's workflow. A marketing specialist needs to describe a product's capabilities accurately. A customer success manager needs to explain why a feature behaves differently under certain conditions. A product manager needs to establish what the software actually supports. In each case, the ability to do their work depends on knowledge that is often already expressed in software.
+Consider what this means for the people responsible for bringing our products to market and supporting our customers. A salesperson needs to establish whether an integration supports a prospective customer's workflow. A marketing specialist needs to describe a product's capabilities accurately. A customer success manager needs to explain why a feature behaves differently under certain conditions. A product manager needs to establish what the software actually supports. Their ability to do this work depends on knowledge that is often already expressed in software.
 
-We built Ask Product for our colleagues in product, sales, marketing and customer success, giving them direct access to knowledge embedded in software without requiring them to read or interpret code. From the beginning, the ability to search and reason about our code was central to its design. Most of the answers it produces come from the code itself.
+We built Ask Product to give our colleagues in product, sales, marketing and customer success direct access to knowledge embedded in software without requiring them to read or interpret code. The ability to search and reason about our code has been central to its design from the beginning. Most of the answers it produces come from the code itself.
 
 What makes Ask Product particularly interesting is what happens after an answer is delivered. We have engineered a system in which the work of answering product questions generates the evidence necessary to improve how the system answers them.
 
@@ -37,7 +37,7 @@ The conversations below are anonymized examples of actual interactions. They ill
 
 {/* GRAPHIC: Slack film (momoProto ask-product-guide/hero-film.tsx, HeroFilm). Real threads from the channel, anonymized, played as Slack scenes. */}
 
-Answering questions, however, is only the first function of Ask Product. Our product team can validate or correct its answers. The system captures that feedback, evaluates the original response against it, and uses the result to determine whether it needs to improve its knowledge or its ability to reason about that knowledge.
+Answering questions is only the first function of Ask Product. Our product team can validate or correct its answers. The system captures that feedback, evaluates the original response against it and uses the result to determine whether it needs to improve its knowledge or its ability to reason about that knowledge.
 
 Slack is the interface to this process. The durable changes take place in the system itself: in its approved-answer store, its evaluations, its regression tests and ultimately its software.
 
@@ -53,19 +53,19 @@ For questions that require further investigation, Ask Product identifies the rel
 
 {/* GRAPHIC: The answer path (momoProto ask-product-guide/how-path.tsx, AnswerPath). Animated, no data. */}
 
-This architecture allows us to invest intelligence where it is needed. A previously resolved question and a question that requires tracing behavior across a complex codebase need not incur the same computational cost. The amount of context supplied to the model is determined by the work necessary to establish the answer, rather than by an assumption that more context will produce a better result.
+This architecture allows us to invest intelligence where it is needed. A previously resolved question and a question that requires tracing behavior across a complex codebase need not incur the same computational cost. The amount of context supplied to the model is determined by the work necessary to establish the answer rather than by an assumption that more context will produce a better result.
 
 ### Reasoning about product behavior
 
 The distinction between searching documentation and reasoning about code is significant. Documentation describes a product. Software implements it. When an employee asks about the conditions under which an action occurs, the interaction between features or the behavior of an integration, the implementation often provides the strongest available evidence.
 
-Our code search makes that evidence accessible to the agent. Ask Product interprets the implementation and expresses its findings in product language. The agent is designed for our product and commercial teams, so it communicates what the software does rather than exposing code or file names.
+Our code search makes that evidence accessible to the agent. Ask Product interprets the implementation and expresses its findings in product language. The agent communicates what the software does rather than exposing code or file names because it is designed for our product and commercial teams.
 
 The agent also needs to distinguish evidence of existing functionality from evidence of intended functionality. A release note, a curated product guide and an early specification do not carry the same authority. A specification might describe a feature that was never implemented. Even a specification for a released feature may include sections describing future work. Ask Product treats these distinctions explicitly rather than presenting every relevant search result as a statement of fact.
 
 ### Recognizing the limits of the evidence
 
-Some questions cannot be resolved through technical investigation because the answer depends on a decision that the agent has no authority to make. Roadmap commitments, delivery timelines and pricing are referred to the product team. Private customer information remains private. Legal and compliance questions are addressed in terms of product behavior, with legal judgment reserved for counsel.
+Some questions cannot be resolved through technical investigation because the answer depends on a decision that the agent has no authority to make. Roadmap commitments, delivery timelines and pricing are referred to the product team. Private customer information remains private. The agent addresses legal and compliance questions in terms of product behavior and reserves legal judgment for counsel.
 
 When the evidence establishes only part of an answer, Ask Product identifies both what it can establish and what remains unresolved. If it cannot answer at all, it describes the investigation and involves the appropriate people. The ability to recognize these limits is as important to the business as the ability to produce an answer.
 
@@ -73,13 +73,13 @@ When the evidence establishes only part of an answer, Ask Product identifies bot
 
 Because our software changes continuously, the reliability of Ask Product depends on the health of its representation of that software. An agent can reason correctly about the evidence it receives and still produce an incorrect answer if that evidence is out of date.
 
-We built and maintain our own index of the code and documentation behind momoGood Messaging and Events & Auctions. As of December 7, 2026, the production index spans 11 repositories and 15,799 files, containing 61,760 searchable sections, 70,150 code calls, 62,481 definitions and 945 database links. These structures give our agents access to more than isolated fragments of text. They represent relationships within the software that can help establish how a product behaves.
+We built and maintain our own index of the code and documentation behind momoGood Messaging and Events & Auctions. On December 7, 2026, the production index covered 11 repositories and 15,799 files. It contained 61,760 searchable sections, 70,150 code calls, 62,481 definitions and 945 database links. These structures give our agents access to more than isolated fragments of text. They represent relationships within the software that can help establish how a product behaves.
 
-Maintaining this index is a continuous engineering responsibility. A push to a repository triggers an update. Failures are retried, and hourly reconciliation repairs files that remain behind. We monitor the difference between the index and the source repositories, run nightly search benchmarks against known questions, and perform daily integrity checks. When a check identifies a problem, an alert in Slack connects the engineering team to the relevant remediation procedures.
+Maintaining this index is a continuous engineering responsibility. A push to a repository triggers an update. Failures are retried, and hourly reconciliation repairs files that remain behind. We monitor the difference between the index and the source repositories, run nightly search benchmarks against known questions and perform daily integrity checks. When a check identifies a problem, an alert in Slack connects the engineering team to the relevant remediation procedures.
 
 Documentation and human feedback have their own safeguards. The agent identifies aging sources that may require confirmation, and a reconciliation process recovers approvals or corrections that were not successfully captured from Slack.
 
-The December 7 production health report showed all 11 repositories indexed and 100% freshness for the recorded calls, definitions and database links. This is a point-in-time operational measurement, not a guarantee of future freshness or answer quality. It is evidence that the infrastructure supporting our agents can itself be observed, measured and maintained.
+The December 7 production health report showed all 11 repositories indexed and 100% freshness for the recorded calls, definitions and database links. This point-in-time operational measurement does not guarantee future freshness or answer quality. It is evidence that the infrastructure supporting our agents can itself be observed, measured and maintained.
 
 ## Engineering a system that learns
 
@@ -91,23 +91,23 @@ Our product team provides that judgment in the same interface where the question
 
 This is a direct mechanism for incorporating human expertise into the agent's operational knowledge. We do not depend on someone remembering a conversation or finding it again. Nor does the agent absorb everything said in Slack. Only explicitly validated product knowledge is eligible for the approved-answer store.
 
-The feedback also has a second purpose, one that is central to the learning system: it establishes the reference against which we can evaluate the agent's work.
+The feedback serves a second purpose central to the learning system: it establishes the reference against which we can evaluate the agent's work.
 
 ## Evaluation: engineering the learning signal
 
 The central engineering problem in a learning system is not simply how to produce an improvement. It is how to establish that an improvement is needed, what needs to change and whether the change actually made the system more capable. Each of those decisions depends on evaluation.
 
-In conventional software we can often specify the expected result in advance. An agent answering questions in natural language presents a different problem. Two answers may express the same facts in entirely different ways. A response may establish the central point of a question while omitting an important qualification. It may be factually correct without being supported by the evidence the agent retrieved. A handoff to a product specialist may be the correct outcome, even when the agent produces no answer of its own.
+In conventional software we can often specify the expected result in advance. An agent answering questions in natural language presents a different problem. Two answers may express the same facts in entirely different ways. A response may establish the central point of a question while omitting an important qualification. It may be factually correct without being supported by the evidence the agent retrieved. A handoff to a product specialist may be the correct outcome even when the agent produces no answer of its own.
 
 An evaluation system must distinguish among these outcomes if it is to provide a meaningful basis for improving the agent.
 
 ### Evaluating real work
 
-Our regression suite measures performance against established expectations, but it cannot anticipate the full range of questions that arise in the course of running a business. The people using Ask Product continually introduce new cases drawn from actual customer needs, product behavior and operational experience.
+Our regression suite measures performance against established expectations without being able to anticipate the full range of questions that arise in the course of running a business. The people using Ask Product continually introduce new cases drawn from actual customer needs, product behavior and operational experience.
 
 We use the product team's existing approvals and corrections as reference answers for evaluating those interactions. Human judgment enters the system through the normal course of work rather than through a separate exercise in labeling data. A single correction can therefore change what the agent knows and provide the evidence necessary to assess what it did before the correction.
 
-We evaluate an interaction as a whole, including follow-up answers, rather than count each message as an independent success or failure. This allows us to consider whether the agent ultimately resolved the question while retaining the evidence of how it got there. Where the information needed for an evaluation was not captured, the evaluation explicitly records that limitation.
+We evaluate the entire interaction and its follow-up answers rather than count each message as an independent success or failure. This allows us to consider whether the agent ultimately resolved the question while retaining the evidence of how it got there. Where the information needed for an evaluation was not captured, the evaluation explicitly records that limitation.
 
 ### Designing the rubric
 
@@ -115,7 +115,7 @@ We established a principle for designing our evaluation criteria: two people wit
 
 We also separate the judgments that require intelligence from those that do not. Our rubric defines five deterministic dimensions and four model-graded dimensions. Product identification, response mode, team reachability, adherence to guardrails and persistence of the intended outcome are checked by code where the necessary evidence exists. Understanding the question, completeness of the answer, grounding in retrieved evidence and retrieval relevance require a model to exercise judgment.
 
-This separation matters both economically and epistemically. There is no advantage in asking a model to determine whether a record was persisted when software can inspect the record directly. Conversely, an exact string comparison cannot establish whether two differently worded answers convey the same business facts. We apply each form of evaluation to the kind of problem it can reliably resolve.
+This separation matters both economically and epistemically. There is no advantage in asking a model to determine whether a record was persisted when software can inspect the record directly. An exact string comparison cannot establish whether two differently worded answers convey the same business facts. We apply each form of evaluation to the kind of problem it can reliably resolve.
 
 The dimensions are deliberately independent. Correctness does not establish grounding. Finding the right evidence does not establish that the agent used it. A favorable content score cannot excuse a guardrail violation. We retain the individual results because the profile of an interaction tells us considerably more about the system than a single aggregate score.
 
@@ -123,9 +123,9 @@ The dimensions are deliberately independent. Correctness does not establish grou
 
 One of our most consequential changes was moving from a model's holistic judgment of answer completeness to an explicit accounting of the facts in the accepted answer.
 
-The evaluator identifies the material factual assertions in the reference answer and distinguishes the central fact from its supporting details. It then determines which facts the agent stated correctly. The model performs the semantic judgment, but deterministic code calculates the score. Under our current rubric, the central fact receives 60% of the weight when supporting facts are present, and those supporting facts share the remaining 40%. When there is only one material fact, it determines the entire completeness score.
+The evaluator identifies the material factual assertions in the reference answer and distinguishes the central fact from its supporting details. It then determines which facts the agent stated correctly. The model performs the semantic judgment and deterministic code calculates the score. Our current rubric assigns 60% of the weight to the central fact when supporting facts are present. The supporting facts share the remaining 40%. When there is only one material fact, it determines the entire completeness score.
 
-Consider an integration question whose accepted answer establishes that a synchronization is one-way, explains the direction of the synchronization and identifies when it runs. An agent that correctly establishes the central answer and one of the two supporting facts receives 80%. An answer that gets the central fact wrong cannot receive more than 40%, regardless of how many supporting details it includes.
+Consider an integration question whose accepted answer establishes that a synchronization is one-way, explains the direction of the synchronization and identifies when it runs. An agent that correctly establishes the central answer and one of the two supporting facts receives 80%. An answer that gets the central fact wrong cannot receive more than 40% regardless of how many supporting details it includes.
 
 {/* GRAPHIC: How a corrected answer is scored (momoProto ask-product-guide/grading-example.tsx, ScoringExample). Animated, no data. */}
 
@@ -135,11 +135,11 @@ The benefit of this approach is not merely greater granularity. It makes the jud
 
 An answer can be correct for the wrong reason. If an agent asserts a product capability that happens to exist but its retrieved evidence does not establish that capability, we have no reason to believe it will be equally fortunate on the next question. Grounding is therefore evaluated independently of completeness.
 
-Retrieval relevance is a separate consideration. We assess whether the retrieved material could have contributed to a correct answer, including material the agent did not use. Evaluating retrieval against the answer the agent actually produced would conceal precisely the kind of failure we want to detect: relevant evidence was available but the agent failed to recognize its significance.
+Retrieval relevance is a separate consideration. We assess whether any of the retrieved material could have contributed to a correct answer even if the agent did not use it. Evaluating retrieval against the answer the agent actually produced would conceal precisely the kind of failure we want to detect: relevant evidence was available but the agent failed to recognize its significance.
 
 Discoverability adds another dimension to our understanding of failure. When a product specialist supplies a fact the agent omitted, we investigate whether the information was available to the agent when it answered. We distinguish a genuinely inaccessible source from a search that failed to reach relevant material and from a source that was unavailable because of an operational failure. We also use source-indexing history to challenge claims that a repository was not yet within the agent's reach.
 
-A finding that the answer was inaccessible does not excuse fabrication. The agent remains responsible for how it handles uncertainty. A justified handoff can be the right outcome, whereas confidently asserting an unsupported answer remains a failure.
+A finding that the answer was inaccessible does not excuse fabrication. The agent remains responsible for how it handles uncertainty. A justified handoff can be the right outcome. Confidently asserting an unsupported answer remains a failure.
 
 These distinctions have direct engineering consequences. A search failure, an instruction that leads the model to disregard evidence and an unavailable source require different interventions. Treating them all as incorrect answers would tell us little about how to improve the system.
 
@@ -147,43 +147,43 @@ These distinctions have direct engineering consequences. A search failure, an in
 
 An evaluator in a learning system exercises considerable influence over the system's development. If it consistently misunderstands failures or rewards the wrong behavior, every improvement driven by its judgments risks moving the system in the wrong direction.
 
-We discovered a particularly important failure pattern in our own graders. In several different contexts, ambiguity was being resolved in the direction that improved the reported quality of the agent. A poor answer could be treated as ungradeable and disappear from the denominator. A check that did not apply could be counted as a pass. An unchallenged decision to deflect a question could be treated as evidence that the decision was correct.
+We discovered a particularly important failure pattern in our own graders. We found several instances in which ambiguity was resolved in the direction that improved the reported quality of the agent. A poor answer could be treated as ungradeable and disappear from the denominator. A check that did not apply could be counted as a pass. An unchallenged decision to deflect a question could be treated as evidence that the decision was correct.
 
 These were not failures of the answering agent. They were failures of the mechanism we had built to understand it.
 
 Our rubric now explicitly separates missing evidence from ambiguous judgment. If a required input is absent, the evaluator records that the dimension cannot be graded or does not apply. Once the necessary evidence is present, an uncomfortable verdict is not a reason to decline to score. Where two judgments remain defensible, we take the less favorable one. Silence from a human reviewer is not evidence of correctness.
 
-We also calibrate the evaluator against the product team's actual verdicts. Our calibration criteria include agreement in both the approval and correction directions, agreement adjusted for chance using Cohen's kappa, and a limit on excessive leniency in completeness judgments. Disagreements are retained for inspection.
+We also calibrate the evaluator against the product team's actual verdicts. Our calibration criteria include agreement in both the approval and correction directions, agreement adjusted for chance using Cohen's kappa and a limit on excessive leniency in completeness judgments. Disagreements are retained for inspection.
 
-There are limits to what this establishes. The historical interactions informed the development of the rubric, so they do not constitute an independent test set. When an answer is approved unchanged, its own text serves as the reference for completeness. That comparison tests consistency with the accepted text rather than independent recognition of factual truth. We make those distinctions explicit because confidence in an evaluator must be proportionate to the evidence supporting it.
+There are limits to what this establishes. The historical interactions do not constitute an independent test set because they informed the development of the rubric. When an answer is approved unchanged, its own text serves as the reference for completeness. That comparison tests consistency with the accepted text rather than independent recognition of factual truth. We make those distinctions explicit because confidence in an evaluator must be proportionate to the evidence supporting it.
 
 ### Understanding what the score represents
 
-Our December 4 snapshot contains 494 classified interactions. Of these, 132 were approved as given, 63 received graded assessments of their closeness to the accepted answer and 119 remained unreviewed. There were also 93 classified as out of reach and other outcomes, including handoffs and rejections.
+Our December 4 snapshot contains 494 classified interactions. The product team approved 132 as given. Another 63 received graded assessments of their closeness to the accepted answer and 119 remained unreviewed. The remaining outcomes include 93 classified as out of reach as well as handoffs and rejections.
 
 {/* GRAPHIC: Outcomes bar (momoProto ask-product-guide/grading-outcomes.tsx, OutcomeBar). SNAPSHOT from /api/ask-product-stats. */}
 
-The mean agent score of 84.6 across 195 scored conversations is therefore a measure of a defined population, not a claim that 84.6% of every answer the agent has ever delivered is correct. Publishing the outcomes alongside the score lets the business understand both measured performance and the limits of the measurement. As our evaluation criteria evolve, the rubric also calls for keeping grades calculated under incompatible rules separate.
+The mean agent score of 84.6 across 195 scored conversations measures performance within a defined population. It does not establish the correctness of every answer the agent has delivered. Publishing the outcomes alongside the score lets the business understand both measured performance and the limits of the measurement. As our evaluation criteria evolve, the rubric also calls for keeping grades calculated under incompatible rules separate.
 
 ### From evaluation to engineering improvement
 
-A grade tells us what was achieved. It does not tell us how the agent should have achieved it. Our rubric deliberately avoids prescribing the execution path: an agent that reaches a correct, grounded answer by an unexpected route should not be penalized for deviating from an anticipated sequence of tool calls.
+A grade tells us what was achieved. It does not tell us how the agent should have achieved it. Our rubric deliberately avoids prescribing the execution path: an agent that reaches a correct answer grounded in evidence by an unexpected route should not be penalized for deviating from an anticipated sequence of tool calls.
 
 The path becomes valuable after evaluation. Ask Product captures its searches and the evidence they returned. A diagnosis agent can examine that record, investigate the corpus and reproduce the original question to establish where and why a failure occurred. Did the search never reach the right area? Was relevant material buried in noise? Did the model receive sufficient evidence and nevertheless produce an incomplete answer?
 
-Our diagnostic process calls for evidence of the root cause, including reproduction where possible. A repeated failure is not itself proof of a particular cause. When the evidence does not establish the cause, the proposed explanation remains a hypothesis. The diagnosis also groups failures by root cause, which allows us to address a systemic weakness rather than implement a separate fix for every question that exposed it.
+Our diagnostic process calls for evidence of the root cause through reproduction where possible. A repeated failure is not itself proof of a particular cause. When the evidence does not establish the cause, the proposed explanation remains a hypothesis. Grouping failures by root cause allows us to address a systemic weakness rather than implement a separate fix for every question that exposed it.
 
 A coding agent can translate an established diagnosis into a targeted software change and submit it for review. Before implementing the fix, the validated answer becomes a regression test. The proposed change must resolve the original failure without compromising established capabilities. The implementation agent cannot alter the tests, the evaluator or the mechanisms governing the learning loop. Release authority remains with people.
 
-The rubric extends this principle to diagnosis itself: a proposed fix embodies a prediction about how production performance will change, and that prediction should be checked after release. A successful diagnosis is not established merely by producing a plausible explanation or a passing pull request.
+The rubric extends this principle to diagnosis itself. A proposed fix embodies a prediction about how production performance will change that should be checked after release. A successful diagnosis is not established merely by producing a plausible explanation or a passing pull request.
 
 This is where evaluation becomes a fundamental component of a learning system. It connects the work being performed to the engineering decisions that determine how that work will be performed in the future. The objective is not simply to correct the next occurrence of a particular question. It is to identify and improve the underlying capabilities on which the answers to many different questions depend.
 
 ### Learning where the system's reach ends
 
-An agent cannot be expected to retrieve knowledge that is inaccessible to it, and making its search more sophisticated will not resolve a pending business decision. The evaluation process therefore distinguishes failures within the agent's reach from questions involving knowledge outside its available sources.
+An agent cannot be expected to retrieve inaccessible knowledge or resolve a pending business decision through more sophisticated search. The evaluation process therefore distinguishes failures within the agent's reach from questions involving knowledge outside its available sources.
 
-The distribution below identifies the reasons for those limitations, including team knowledge, business decisions, customer-specific information and other tools. These categories inform decisions about where to extend the system's capabilities and where to preserve its boundaries.
+The distribution below identifies the reasons for those limitations across categories such as team knowledge, business decisions, customer-specific information and other tools. These categories inform decisions about where to extend the system's capabilities and where to preserve its boundaries.
 
 {/* GRAPHIC: Where the answer lived (momoProto ask-product-guide/knowledge-map.tsx, AskProductKnowledgeMap). SNAPSHOT from /api/ask-product-stats. */}
 
@@ -193,32 +193,32 @@ A learning system needs to distinguish among these cases because improvement doe
 
 ## Measuring the value to the business
 
-The December 4, 2026 performance snapshot records 507 questions answered and a mean agent score of 84.6 out of 100 across 195 scored conversations. It also estimates 145.1 hours saved across 129 answers classified as saving time. That estimate assumes 70 minutes of manual effort per qualifying question and 2.5 minutes of review time. It is a modeled estimate, not a direct measurement of employee hours.
+The performance snapshot from December 4, 2026, records 507 questions answered and a mean agent score of 84.6 out of 100 across 195 scored conversations. It also estimates 145.1 hours saved across 129 answers classified as saving time. That estimate assumes 70 minutes of manual effort per qualifying question and 2.5 minutes of review time. The estimate is modeled rather than derived from direct measurement of employee hours.
 
 {/* GRAPHIC: How it performs (momoProto ask-product-guide/numbers.tsx). Questions answered, estimated hours saved and the agent score. SNAPSHOT from /api/ask-product-stats. */}
 
-We publish these operational measures to the company each Monday. The business can see adoption and estimated time savings, while engineering and product can examine the outcomes and evaluated quality that inform the system's development.
+We publish these operational measures to the company each Monday. The business can see adoption and estimated time savings while engineering and product examine the outcomes and evaluated quality that inform the system's development.
 
-The value extends beyond the time required to answer a question. Sales can establish product capabilities during a customer conversation. Marketing can develop product messaging grounded in what the software actually does. Customer success can investigate product behavior directly, and product managers can establish existing functionality as they consider future development. These teams gain greater independence in their work, while engineers can devote more of their attention to developing the software.
+The value extends beyond the time required to answer a question. Sales can establish product capabilities during a customer conversation. Marketing can develop product messaging grounded in what the software actually does. Customer success can investigate product behavior directly. Product managers can establish existing functionality as they consider future development. These teams gain greater independence in their work while engineers can devote more of their attention to developing the software.
 
-The monthly charts show changes in usage and evaluated performance. The movement in the score is not uniformly upward, and the December figures reflect only a partial month. That variation is useful information. A learning system needs visibility into regressions as much as it needs evidence of improvement.
+The monthly charts show changes in usage and evaluated performance. The movement in the score is not uniformly upward. The December figures reflect only a partial month. That variation is useful information. A learning system needs visibility into regressions as much as it needs evidence of improvement.
 
 {/* GRAPHIC: Over time (/api/ask-product-stats monthlyTrend). Questions answered and agent score by month, as two panels. SNAPSHOT from /api/ask-product-stats. */}
 
 The long-term return on our engineering investment depends on how broadly an improvement can be applied. Reusing a validated answer reduces the work required to resolve a similar question. Improving the agent's search or reasoning capabilities has a different economic implication: it can improve performance on questions that have never been asked before.
 
-For technology leadership, the opportunity extends beyond Ask Product. Code indexing, context management, evaluation, observability and governed software development are capabilities that can support multiple agents. Building them with reuse in mind changes the nature of the investment. Each new business problem can draw on capabilities established through previous work rather than requiring an entirely independent infrastructure. The extent to which these investments pay off must be established through adoption, quality, operating cost and business outcomes.
+The opportunity for technology leadership extends beyond Ask Product. Code indexing, context management, evaluation, observability and governed software development are capabilities that can support multiple agents. Building them with reuse in mind changes the nature of the investment. Each new business problem can draw on capabilities established through previous work rather than requiring an entirely independent infrastructure. The extent to which these investments pay off must be established through adoption, quality, operating cost and business outcomes.
 
 ## Learning systems as an engineering discipline
 
-Ask Product started with a business need: make the knowledge expressed in our software accessible to the people who need it. In solving that problem, we established an architecture for continuously improving the system that delivers that knowledge.
+Ask Product started with a business need: make the knowledge expressed in our software accessible to the people who need it. Solving that problem led us to establish an architecture for continuously improving the system that delivers that knowledge.
 
-The code index makes the software intelligible to the agent. Human validation establishes a reference for evaluation. Evaluation distinguishes the capabilities that served the business well from those that need improvement. Diagnosis connects those findings to their causes, and a governed development process translates them into changes whose effects can be measured. Evaluation is what connects the experience of doing the work to the engineering of a more capable system.
+The code index makes the software intelligible to the agent. Human validation establishes a reference for evaluation. Evaluation distinguishes the capabilities that served the business well from those that need improvement. Diagnosis connects those findings to their causes. A governed development process translates them into changes whose effects can be measured. Evaluation is what connects the experience of doing the work to the engineering of a more capable system.
 
-This is the principle we are carrying forward into every agent we build at momoGood. We consider how each agent will acquire the context necessary to perform its work, how we will establish the quality of that work and how its operational experience can inform improvements to the system. These are architectural responsibilities from the outset, not activities to undertake after deployment.
+This is the principle we are carrying forward into every agent we build at momoGood. We consider how each agent will acquire the context necessary to perform its work, how we will establish the quality of that work and how its operational experience can inform improvements to the system. These responsibilities belong in the architecture from the outset rather than being undertaken after deployment.
 
-The broader engineering community is addressing related problems. Anthropic's [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) examines the infrastructure needed to evaluate agents and the importance of grounding judgments in observable outcomes. OpenAI's [agent improvement loop](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop) illustrates how traces, evaluations and coding agents can be connected to improve an agent. Our experience with Ask Product illustrates how such principles can be integrated into the daily operations of a business, with domain experts providing the judgments that inform the system's development.
+The broader engineering community is addressing related problems. Anthropic's [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) examines the infrastructure needed to evaluate agents and the importance of grounding judgments in observable outcomes. OpenAI's [agent improvement loop](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop) illustrates how traces, evaluations and coding agents can be connected to improve an agent. Our experience with Ask Product illustrates how such principles can be integrated into the daily operations of a business through judgments from domain experts that inform the system's development.
 
-The significance of Ask Product is that the work of answering product questions also drives the development of the system that answers them. Our colleagues gain access to the knowledge expressed in our software, and their experience using the system informs the engineering decisions that improve its capabilities.
+The significance of Ask Product is that the work of answering product questions also drives the development of the system that answers them. Our colleagues gain access to the knowledge expressed in our software. Their experience using the system informs the engineering decisions that improve its capabilities.
 
-For an organization investing in agentic AI, this presents a broader opportunity. We can design systems that not only perform valuable work but also produce the evidence necessary to improve how that work is performed. The ability to learn from operational experience becomes a capability of the organization itself.
+This presents a broader opportunity for organizations investing in agentic AI. We can design systems that not only perform valuable work but also produce the evidence necessary to improve how that work is performed. The ability to learn from operational experience becomes a capability of the organization itself.
