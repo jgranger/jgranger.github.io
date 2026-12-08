@@ -18,6 +18,8 @@ sources:
   - tatango/mastra docs/ask-product-scoring-rubric.md
 ---
 
+As AI agents assume responsibility for work inside a business, technology leaders face an architectural decision with implications well beyond the selection of a model. Can the organization establish the quality of the work its agents perform, identify what limits their performance and systematically improve their capabilities through operational experience? The answer determines whether an investment in AI delivers an isolated capability or establishes a foundation for continued improvement.
+
 At [momoGood](https://www.momogood.com/), we build technology that helps nonprofits raise money and engage their supporters. Our giving platform connects donor messaging, fundraising events and auctions, workplace giving and donor intelligence. To date, $2.4 billion has been raised through momoGood, our technology has served 3,200 nonprofits and organizations, and more than 20 billion donor messages have been delivered. Our platform has 191 live CRM integrations.
 
 The combination of Tatango and Givergy brought together years of engineering across independently developed products. The software behind those products embodies an enormous amount of business knowledge. Yet the ability to understand that software, and to translate what it does into information useful to the rest of the business, is a specialized skill.
@@ -204,7 +206,9 @@ The monthly charts show changes in usage and evaluated performance. The movement
 
 {/* GRAPHIC: Over time (/api/ask-product-stats monthlyTrend). Questions answered and agent score by month, as two panels. SNAPSHOT from /api/ask-product-stats. */}
 
-The long-term return on our engineering investment depends on whether improvements made in response to one interaction can benefit subsequent interactions. The system can reuse validated answers, and changes to its search and reasoning capabilities can improve performance on questions that have never been asked before. It is this second capability that makes the learning loop particularly valuable.
+The long-term return on our engineering investment depends on how broadly an improvement can be applied. Reusing a validated answer reduces the work required to resolve a similar question. Improving the agent's search or reasoning capabilities has a different economic implication: it can improve performance on questions that have never been asked before.
+
+For technology leadership, the opportunity extends beyond Ask Product. Code indexing, context management, evaluation, observability and governed software development are capabilities that can support multiple agents. Building them with reuse in mind changes the nature of the investment. Each new business problem can draw on capabilities established through previous work rather than requiring an entirely independent infrastructure. The extent to which these investments pay off must be established through adoption, quality, operating cost and business outcomes.
 
 ## Learning systems as an engineering discipline
 
@@ -212,8 +216,10 @@ Ask Product started with a business need: make the knowledge expressed in our so
 
 The code index makes the software intelligible to the agent. Human validation establishes a reference for evaluation. Evaluation distinguishes the capabilities that served the business well from those that need improvement. Diagnosis connects those findings to their causes, and a governed development process translates them into changes whose effects can be measured. Evaluation is what connects the experience of doing the work to the engineering of a more capable system.
 
-This is the principle we are carrying forward into every agent we build at momoGood. We consider how each agent will acquire the context necessary to perform its work, how we will establish the quality of that work, and how its operational experience can inform improvements to the system. We consider these questions part of the architecture, not activities to undertake after an agent has been deployed.
+This is the principle we are carrying forward into every agent we build at momoGood. We consider how each agent will acquire the context necessary to perform its work, how we will establish the quality of that work and how its operational experience can inform improvements to the system. These are architectural responsibilities from the outset, not activities to undertake after deployment.
 
-The significance of Ask Product is that the work of answering product questions also drives the development of the system that answers them. Our employees gain access to the intelligence expressed in our software, and the experience of serving those employees becomes a source of intelligence for the development of our agents.
+The broader engineering community is addressing related problems. Anthropic's [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) examines the infrastructure needed to evaluate agents and the importance of grounding judgments in observable outcomes. OpenAI's [agent improvement loop](https://developers.openai.com/cookbook/examples/agents_sdk/agent_improvement_loop) illustrates how traces, evaluations and coding agents can be connected to improve an agent. Our experience with Ask Product illustrates how such principles can be integrated into the daily operations of a business, with domain experts providing the judgments that inform the system's development.
 
-We are designing systems in which doing the work is integral to learning how to do it better.
+The significance of Ask Product is that the work of answering product questions also drives the development of the system that answers them. Our colleagues gain access to the knowledge expressed in our software, and their experience using the system informs the engineering decisions that improve its capabilities.
+
+For an organization investing in agentic AI, this presents a broader opportunity. We can design systems that not only perform valuable work but also produce the evidence necessary to improve how that work is performed. The ability to learn from operational experience becomes a capability of the organization itself.
