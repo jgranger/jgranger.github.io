@@ -4,7 +4,7 @@ export function Header() {
   return (
     <header className="book-masthead">
       <div className="book-masthead__navigation">
-        <Link href="/" className="book-masthead__author">Jonathan Granger</Link>
+        <a href="https://jgranger.github.io/writing/" className="book-masthead__author">Jonathan Granger</a>
       </div>
       <div className="book-masthead__hero">
         <div className="book-masthead__art" aria-hidden="true" />
