@@ -262,8 +262,53 @@ function trackBookVisit(req, res, article = false) {
   });
 }
 
+function serveLearningSystemsPreview(req, res, url) {
+  const token = process.env.LEARNING_SYSTEMS_PREVIEW_TOKEN;
+  res.setHeader("Cache-Control", "private, no-store");
+  res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
+  res.setHeader("Referrer-Policy", "no-referrer");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    res.writeHead(405, { Allow: "GET, HEAD" });
+    res.end();
+    return;
+  }
+  if (!token) {
+    send404(res);
+    return;
+  }
+  const cookieName = "learning_systems_preview";
+  const cookieValue = crypto.createHmac("sha256", token).update("learning-systems-preview").digest("hex");
+  const provided = url.searchParams.get("token");
+  if (provided && timingSafeEqual(provided, token)) {
+    res.writeHead(302, {
+      Location: "/writing/learning-systems/",
+      "Set-Cookie": `${cookieName}=${cookieValue}; HttpOnly; Secure; SameSite=Lax; Path=/writing/learning-systems/; Max-Age=86400`,
+    });
+    res.end();
+    return;
+  }
+  const cookie = (req.headers.cookie || "").split(";").map(part => part.trim()).find(part => part.startsWith(cookieName + "="))?.slice(cookieName.length + 1);
+  if (!cookie || !timingSafeEqual(cookie, cookieValue)) {
+    send401(res);
+    return;
+  }
+  const file = path.join(__dirname, "docs/private/writing/learning-systems/index.html");
+  if (!fs.existsSync(file)) {
+    send404(res);
+    return;
+  }
+  const html = fs.readFileSync(file);
+  res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Content-Length": html.length });
+  res.end(req.method === "HEAD" ? undefined : html);
+}
+
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
+  if (url.pathname === "/writing/learning-systems/" || url.pathname === "/writing/learning-systems") {
+    serveLearningSystemsPreview(req, res, url);
+    return;
+  }
   if (url.pathname === "/__article_visit") {
     trackBookVisit(req, res, true);
     return;
