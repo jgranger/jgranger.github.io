@@ -32,7 +32,7 @@
       font: 400 1.0625rem/1.65 "Public Sans", ui-sans-serif, system-ui, sans-serif;
     }
     main { max-width: 42rem; margin: 0 auto; padding: 5rem 1.5rem 4rem; }
-    h1, h2 { font-family: "Fraunces", ui-serif, Georgia, serif; font-weight: 600; line-height: 1.2; margin: 0; }
+    h1, h2, h3 { font-family: "Fraunces", ui-serif, Georgia, serif; font-weight: 600; line-height: 1.2; margin: 0; }
     h1 { font-size: clamp(2.25rem, 6vw, 3rem); }
     .intro { color: var(--foreground-secondary); margin: 0.75rem 0 0; }
     .links { display: flex; gap: 1.25rem; margin: 1rem 0 0; padding: 0; list-style: none; font-size: 0.95rem; }
@@ -43,9 +43,9 @@
     ol li { border-top: 1px solid var(--border); padding: 1.5rem 0; }
     ol li:last-child { border-bottom: 1px solid var(--border); }
     .kind { font-size: 0.85rem; color: var(--foreground-subtle); margin: 0 0 0.35rem; }
-    h2 { font-size: 1.5rem; }
-    h2 a { color: var(--foreground); text-decoration: none; }
-    h2 a:hover { color: var(--accent); }
+    h3 { font-size: 1.5rem; }
+    h3 a { color: var(--foreground); text-decoration: none; }
+    h3 a:hover { color: var(--accent); }
     .summary { color: var(--foreground-secondary); margin: 0.5rem 0 0; }
     footer { max-width: 42rem; margin: 0 auto; padding: 0 1.5rem 3rem; color: var(--foreground-subtle); font-size: 0.85rem; }
   </style>
@@ -59,16 +59,20 @@
       <li><a href="https://www.linkedin.com/in/biztalk/">LinkedIn</a></li>
     </ul>
 
-    <p class="section">Writing</p>
+    <h2 class="section">Technical Writing</h2>
     <ol>
       <li>
         <p class="kind">Article · <time datetime="2026-12-07">December 7, 2026</time></p>
-        <h2><a href="asking-around/">Asking Around in All the Right Places</a></h2>
+        <h3><a href="asking-around/">Asking Around in All the Right Places</a></h3>
         <p class="summary">How answering product questions became a learning system that grows with our people.</p>
       </li>
+    </ol>
+
+    <h2 class="section">Creative Writing</h2>
+    <ol>
       <li>
         <p class="kind">Book · <time datetime="2026-11-18">November 18, 2026</time></p>
-        <h2><a href="https://agentic-journey-content.onrender.com/">Agentic Journey</a></h2>
+        <h3><a href="https://agentic-journey-content.onrender.com/">Agentic Journey</a></h3>
         <p class="summary">An interactive book about building an agentic development platform.</p>
       </li>
     </ol>
