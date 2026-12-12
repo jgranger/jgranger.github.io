@@ -25,6 +25,20 @@ const swap = {
     if (source.endsWith('use-ask-product-stats') && importer?.includes('ask-product-guide')) return path.join(here, 'stats.ts')
   },
   transform(code, id) {
+    if (id.endsWith('/learning-flywheel-art.tsx')) {
+      return code
+        .replace('10 50 540 470', '60 65 540 470')
+        .replace('{compact ? null : <circle ref={dot}', '{compact && s.lit < 0 ? null : <circle ref={dot}')
+    }
+    if (id.endsWith('/learning-flywheel.tsx')) {
+      return code
+        .replace('const rim =', 'const mobileRim = useRef<SVGGElement>(null)\n  const mobileDot = useRef<SVGCircleElement>(null)\n  const rim =')
+        .replace(' compact />', ' compact rim={mobileRim} dot={mobileDot} />')
+        .replace(/^( +)rim\.current.*$/m, line => line + '\n' + line.replace('rim.current', 'mobileRim.current'))
+        .replace('      const path =', `      mobileDot.current?.setAttribute('cx', String(p.x))
+      mobileDot.current?.setAttribute('cy', String(p.y))
+      const path =`)
+    }
     // The "Context from the team" scene is the thread told in the book (chapter 9), and the
     // professional pieces use nothing from the book, so the film drops it.
     // It is cut from the source, not filtered at run time, so its words never ship.
