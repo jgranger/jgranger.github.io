@@ -93,37 +93,21 @@ This is a direct mechanism for incorporating human expertise into the agent's op
 
 The feedback serves a second purpose central to the learning system: it establishes the reference against which we can evaluate the agent's work.
 
-## Evaluation and grading
+## Evaluation: engineering the learning signal
 
 The central engineering problem in a learning system is not simply how to produce an improvement. It is how to establish that an improvement is needed, what needs to change and whether the change actually made the system more capable. Each of those decisions depends on evaluation.
 
 In conventional software we can often specify the expected result in advance. An agent answering questions in natural language presents a different problem. Two answers may express the same facts in entirely different ways. A response may establish the central point of a question while omitting an important qualification. It may be factually correct without being supported by the evidence the agent retrieved. A handoff to a product specialist may be the correct outcome even when the agent produces no answer of its own.
 
-We use two questions to make that distinction. Our evaluator asks whether the response meets the requirements of a test scenario. Our grader asks how much of an answer to a real question was correct. Grading includes evaluation because we have to decide which facts are correct before we can assign credit.
+An evaluation system must distinguish among these outcomes if it is to provide a meaningful basis for improving the agent.
 
-### What the pass rate tells us
+### Evaluating real work
 
-Before a release we run Ask Product through a suite of scenarios. Our evaluator compares each response with the expected result and returns a pass or fail. The pass rate tells us how often the agent met the requirements we specified.
+Our regression suite measures performance against established expectations without being able to anticipate the full range of questions that arise in the course of running a business. The people using Ask Product continually introduce new cases drawn from actual customer needs, product behavior and operational experience.
 
-We fell into a Goodhart’s Law trap when we used that pass rate to judge how well Ask Product was serving our colleagues. Our evaluator showed the agent getting better while people using it reported that answers were getting worse. We traced the decline to damage in the code index. The questions our colleagues asked exposed a failure our scenarios had missed.
+We use the product team's existing approvals and corrections as reference answers for evaluating those interactions. Human judgment enters the system through the normal course of work rather than through a separate exercise in labeling data. A single correction can therefore change what the agent knows and provide the evidence necessary to assess what it did before the correction.
 
-### How we plan to evaluate the evaluator
-
-If an answer leaves out the sync schedule and our evaluator passes it, where did we go wrong? I’d start by reading the scenario. If it never required the schedule, every judge on a panel could agree with the verdict and we would still miss the problem. If the scenario explicitly required the schedule, we have a decision we can test.
-
-I want to compare our current evaluator with a panel of three judges drawn from different model families. The design draws on the research behind [Replacing Judges with Juries](https://arxiv.org/abs/2404.18796). Each judge would independently review the same question, recorded answer, evidence and criteria. I’d ask each to return a pass or fail and cite the evidence for its decision before we count the votes.
-
-First I’d ask two product specialists to evaluate the same cases independently without seeing the model verdicts. We’d review disagreements and flag criteria that need clarification. We’d reserve a separate set of cases for the final comparison so the examples we use to refine the instructions stay out of the test.
-
-On that held-out set I’d compare the current evaluator, each panel member and the majority vote. Of the answers our specialists rejected, how many did each approach pass? Of the answers they accepted, how many did it reject? I’d also track cost and time per decision. The panel would have to catch enough additional errors to justify the extra work.
-
-I’m particularly interested in the cases where all three judges agree and our specialists disagree with them. Those cases give us a place to look for a shared blind spot. We still need to sample questions from Slack to discover what the scenario suite leaves out.
-
-### How we grade answers in Slack
-
-Our grader uses the product team’s approvals and corrections as reference answers. A correction tells us what the agent missed in the original conversation and can give us a new scenario to add to the regression suite.
-
-We grade the conversation as a whole, including follow-up answers. That lets us assess whether the agent ultimately resolved the question and retain the evidence of how it got there. The grader records gaps in the evidence available for each judgment.
+We evaluate the entire interaction and its follow-up answers rather than count each message as an independent success or failure. This allows us to consider whether the agent ultimately resolved the question while retaining the evidence of how it got there. The evaluation explicitly records any limitations arising from information the system failed to capture.
 
 ### Designing the rubric
 
@@ -139,13 +123,13 @@ The dimensions are deliberately independent. Correctness does not establish grou
 
 One of our most consequential changes was moving from a model's holistic judgment of answer completeness to an explicit accounting of the facts in the accepted answer.
 
-The grader identifies the material factual assertions in the reference answer and distinguishes the central fact from its supporting details. It then determines which facts the agent stated correctly. The model performs the semantic judgment and deterministic code calculates the score. Our current rubric assigns 60% of the weight to the central fact when supporting facts are present. The supporting facts share the remaining 40%. A single material fact determines the entire completeness score when no supporting facts exist.
+The evaluator identifies the material factual assertions in the reference answer and distinguishes the central fact from its supporting details. It then determines which facts the agent stated correctly. The model performs the semantic judgment and deterministic code calculates the score. Our current rubric assigns 60% of the weight to the central fact when supporting facts are present. The supporting facts share the remaining 40%. A single material fact determines the entire completeness score when no supporting facts exist.
 
-Suppose someone asks whether an integration supports a two-way sync, which way the data flows and when it runs. The agent correctly says the sync is one-way and gives the direction but omits the schedule. A scenario that requires all three facts fails. The grader awards 80% for completeness because the agent earned 60% for the central fact and 20% for one of the two supporting facts.
+Consider an integration question whose accepted answer establishes that a synchronization is one-way, explains the direction of the synchronization and identifies when it runs. An agent that correctly establishes the central answer and one of the two supporting facts receives 80%. An answer that gets the central fact wrong cannot receive more than 40% regardless of how many supporting details it includes.
 
 {/* GRAPHIC: How a corrected answer is scored (momoProto ask-product-guide/grading-example.tsx, ScoringExample). Animated, no data. */}
 
-We can now inspect the grade. If a product manager disputes the 80%, we can check whether the agent gave the schedule in different words or whether the schedule deserved more weight. Those are different reasons to revise a grade.
+The benefit of this approach is not merely greater granularity. It makes the judgment inspectable. We can resolve a dispute over a grade by examining the factual assertions the evaluator identified, the importance assigned to each and the evidence for its determination. We can distinguish a disagreement about a fact from a disagreement about the scoring rules themselves.
 
 ### Correctness, grounding and discoverability
 
@@ -159,19 +143,19 @@ A finding that the answer was inaccessible does not excuse fabrication. The agen
 
 These distinctions have direct engineering consequences. A search failure, an instruction that leads the model to disregard evidence and an unavailable source require different interventions. Treating them all as incorrect answers would tell us little about how to improve the system.
 
-### How we check the grader
+### Evaluating the evaluator
 
-The grades help us decide where to invest engineering time. If the grader consistently gives the agent the benefit of the doubt, the failures most worth investigating can disappear from view.
+An evaluator in a learning system exercises considerable influence over the system's development. An evaluator that consistently misunderstands failures or rewards the wrong behavior risks directing improvements that move the system in the wrong direction.
 
-We found several ways the grader could inflate the reported score. A poor answer could be treated as ungradeable and disappear from the denominator. A check that did not apply could be counted as a pass. An unchallenged decision to deflect a question could be treated as evidence that the decision was correct.
+We discovered a particularly important failure pattern in our own graders. We found several instances in which ambiguity was resolved in the direction that improved the reported quality of the agent. A poor answer could be treated as ungradeable and disappear from the denominator. A check that did not apply could be counted as a pass. An unchallenged decision to deflect a question could be treated as evidence that the decision was correct.
 
 These were not failures of the answering agent. They were failures of the mechanism we had built to understand it.
 
-Our rubric now explicitly separates missing evidence from ambiguous judgment. The grader records that a dimension cannot be graded or does not apply if a required input is absent. An uncomfortable verdict is not a reason to decline to score once the necessary evidence is present. We take the less favorable judgment when two remain defensible. Silence from a human reviewer is not evidence of correctness.
+Our rubric now explicitly separates missing evidence from ambiguous judgment. The evaluator records that a dimension cannot be graded or does not apply if a required input is absent. An uncomfortable verdict is not a reason to decline to score once the necessary evidence is present. We take the less favorable judgment when two remain defensible. Silence from a human reviewer is not evidence of correctness.
 
-We also calibrate the grader against the product team's actual verdicts. Our calibration criteria include agreement in both the approval and correction directions, agreement adjusted for chance using Cohen's kappa and a limit on excessive leniency in completeness judgments. Disagreements are retained for inspection.
+We also calibrate the evaluator against the product team's actual verdicts. Our calibration criteria include agreement in both the approval and correction directions, agreement adjusted for chance using Cohen's kappa and a limit on excessive leniency in completeness judgments. Disagreements are retained for inspection.
 
-There are limits to what this establishes. The historical interactions do not constitute an independent test set because they informed the development of the rubric. An answer the product team approves unchanged serves as its own reference for completeness. That comparison tests consistency with the accepted text rather than independent recognition of factual truth. We make those distinctions explicit because confidence in a grader must be proportionate to the evidence supporting it.
+There are limits to what this establishes. The historical interactions do not constitute an independent test set because they informed the development of the rubric. An answer the product team approves unchanged serves as its own reference for completeness. That comparison tests consistency with the accepted text rather than independent recognition of factual truth. We make those distinctions explicit because confidence in an evaluator must be proportionate to the evidence supporting it.
 
 ### Understanding what the score represents
 
@@ -181,11 +165,11 @@ Our December 4 snapshot contains 494 classified interactions. The product team a
 
 The mean agent score of 84.6 across 195 scored conversations measures performance within a defined population. It does not establish the correctness of every answer the agent has delivered. Publishing the outcomes alongside the score lets the business understand both measured performance and the limits of the measurement. The rubric also calls for keeping grades calculated under incompatible rules separate as our evaluation criteria evolve.
 
-### From a grade to an engineering decision
+### From evaluation to engineering improvement
 
 A grade tells us what was achieved. It does not tell us how the agent should have achieved it. Our rubric deliberately avoids prescribing the execution path: an agent that reaches a correct answer grounded in evidence by an unexpected route should not be penalized for deviating from an anticipated sequence of tool calls.
 
-To diagnose a low grade we retrace the path the agent took. Ask Product captures its searches and the evidence they returned. A diagnosis agent can examine that record, investigate the corpus and reproduce the original question to establish where and why a failure occurred. Did the search never reach the right area? Was relevant material buried in noise? Did the model receive sufficient evidence and nevertheless produce an incomplete answer?
+The path becomes valuable after evaluation. Ask Product captures its searches and the evidence they returned. A diagnosis agent can examine that record, investigate the corpus and reproduce the original question to establish where and why a failure occurred. Did the search never reach the right area? Was relevant material buried in noise? Did the model receive sufficient evidence and nevertheless produce an incomplete answer?
 
 Our diagnostic process calls for evidence of the root cause through reproduction where possible. A repeated failure is not itself proof of a particular cause. A proposed explanation remains a hypothesis until the evidence establishes the cause. Grouping failures by root cause allows us to address a systemic weakness rather than implement a separate fix for every question that exposed it.
 
