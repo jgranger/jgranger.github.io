@@ -73,13 +73,11 @@ Ask Product identifies what it can establish and what remains unresolved when th
 
 Our software changes continuously. Ask Product depends on an accurate and current representation of that software. An agent can reason correctly about the evidence it receives and still produce an incorrect answer if that evidence is out of date.
 
-We built and maintain our own index of the code and documentation behind momoGood Messaging and Events & Auctions. On December 7, 2026, the production index covered 11 repositories and 15,799 files. It contained 61,760 searchable sections, 70,150 code calls, 62,481 definitions and 945 database links. These structures give our agents access to more than isolated fragments of text. They represent relationships within the software that can help establish how a product behaves.
+We built and maintain our own index of the code and documentation behind momoGood Messaging and Events & Auctions. By capturing relationships between code, documentation and data structures, the index allows our agents to reason about how our products behave rather than simply retrieve passages of text.
 
-Maintaining this index is a continuous engineering responsibility. A push to a repository triggers an update. We retry failed updates and use hourly reconciliation to repair files that remain behind. We monitor the difference between the index and the source repositories, run nightly search benchmarks against known questions and perform daily integrity checks. A failed check triggers a Slack alert that connects the engineering team to the relevant remediation procedures.
+Maintaining this operational context is a continuous engineering responsibility. The index is updated as the software evolves, with automated reconciliation, search benchmarks and integrity checks to ensure the underlying knowledge remains current and reliable. Similar safeguards are in place for documentation and human feedback.
 
-Documentation and human feedback have their own safeguards. The agent identifies aging sources that may require confirmation. A reconciliation process recovers approvals or corrections that the system failed to capture from Slack.
-
-The December 7 production health report showed all 11 repositories indexed and 100% freshness for the recorded calls, definitions and database links. This point-in-time operational measurement does not guarantee future freshness or answer quality. It is evidence that the infrastructure supporting our agents can itself be observed, measured and maintained.
+The infrastructure supporting our agents is held to the same operational standards as the production systems they serve. Its health is observable, measurable and actively maintained by engineering.
 
 ## Engineering a system that learns
 
