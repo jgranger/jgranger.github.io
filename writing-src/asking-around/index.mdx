@@ -113,7 +113,7 @@ We established a principle for designing our evaluation criteria: two people wit
 
 We also separate the judgments that require intelligence from those that do not. Our rubric defines five deterministic dimensions and four model-graded dimensions. Product identification, response mode, team reachability, adherence to guardrails and persistence of the intended outcome are checked by code where the necessary evidence exists. Understanding the question, completeness of the answer, grounding in retrieved evidence and retrieval relevance require a model to exercise judgment.
 
-This separation matters both economically and epistemically. There is no advantage in asking a model to determine whether a record was persisted when software can inspect the record directly. An exact string comparison cannot establish whether two differently worded answers convey the same business facts. We apply each form of evaluation to the kind of problem it can reliably resolve.
+This separation matters for both cost and reliability. There is no advantage in asking a model to determine whether a record was persisted when software can inspect the record directly. An exact string comparison cannot establish whether two differently worded answers convey the same business facts. We apply each form of evaluation to the kind of problem it can reliably resolve.
 
 The dimensions are deliberately independent. Correctness does not establish grounding. Finding the right evidence does not establish that the agent used it. A favorable content score cannot excuse a guardrail violation. We retain the individual results because the profile of an interaction tells us considerably more about the system than a single aggregate score.
 
