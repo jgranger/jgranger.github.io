@@ -174,6 +174,12 @@ def publish(src: str, graphics_dir: str, url: str) -> str:
             f'<meta property="og:type" content="article">\n<meta property="og:title" content="{title}">\n'
             f'<meta property="og:description" content="{sub}">\n<meta property="og:url" content="{url}">\n'
             f'<meta name="author" content="{html.escape(fm.get("author", ""))}">\n')
+    if url.rstrip('/').endswith('/writing/asking-around'):
+        meta += ('<meta property="og:image" content="https://jgranger.github.io/writing/asking-around/ask-product-learning-flywheel.png">\n'
+                 '<meta property="og:image:type" content="image/png">\n'
+                 '<meta property="og:image:width" content="2304">\n'
+                 '<meta property="og:image:height" content="1402">\n'
+                 '<meta property="og:image:alt" content="Ask Product learning flywheel showing how reviewed answers lead to code changes and requests for team knowledge.">\n')
     head, _, body = page.partition("<article>")
     mast = ('<header class="mast"><div><a class="who" href="../">Jonathan Granger</a>'
             + ('' if url.rstrip('/').endswith('/writing/asking-around') else
