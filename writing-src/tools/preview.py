@@ -169,16 +169,17 @@ def publish(src: str, graphics_dir: str, url: str) -> str:
                   lambda m: m.group(1) + (f' · <time datetime="{date}">{when}</time>' if when else "") + "</p>",
                   page, count=1)
     title, sub = html.escape(fm.get("title", "")), html.escape(fm.get("subtitle", ""))
+    share_description = "What if every question an AI agent answered made it better at answering the next one? Ask Product demonstrates how we engineered a learning system that transforms everyday business interactions into measurable and lasting improvements in its capabilities." if url.rstrip('/').endswith('/writing/asking-around') else sub
     meta = (f'<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
             f'<meta name="description" content="{sub}">\n<link rel="canonical" href="{url}">\n'
             f'<meta property="og:type" content="article">\n<meta property="og:title" content="{title}">\n'
-            f'<meta property="og:description" content="{sub}">\n<meta property="og:url" content="{url}">\n'
+            f'<meta property="og:description" content="{share_description}">\n<meta property="og:url" content="{url}">\n'
             f'<meta name="author" content="{html.escape(fm.get("author", ""))}">\n')
     if url.rstrip('/').endswith('/writing/asking-around'):
-        meta += ('<meta property="og:image" content="https://jgranger.github.io/writing/asking-around/ask-product-learning-flywheel.png">\n'
+        meta += ('<meta property="og:image" content="https://jgranger.github.io/writing/asking-around/ask-product-flywheel-wide.png">\n'
                  '<meta property="og:image:type" content="image/png">\n'
-                 '<meta property="og:image:width" content="2304">\n'
-                 '<meta property="og:image:height" content="1402">\n'
+                 '<meta property="og:image:width" content="2400">\n'
+                 '<meta property="og:image:height" content="1254">\n'
                  '<meta property="og:image:alt" content="Ask Product learning flywheel showing how reviewed answers lead to code changes and requests for team knowledge.">\n')
     head, _, body = page.partition("<article>")
     mast = ('<header class="mast"><div><a class="who" href="../">Jonathan Granger</a>'
