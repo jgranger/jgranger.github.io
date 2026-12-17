@@ -151,7 +151,7 @@ These were not failures of the answering agent. They were failures of the mechan
 
 Our rubric now explicitly separates missing evidence from ambiguous judgment. The evaluator records that a dimension cannot be graded or does not apply if a required input is absent. An uncomfortable verdict is not a reason to decline to score once the necessary evidence is present. We take the less favorable judgment when two remain defensible. Silence from a human reviewer is not evidence of correctness.
 
-We also calibrate the evaluator against the product team's actual verdicts. Our calibration criteria include agreement in both the approval and correction directions, agreement adjusted for chance using Cohen's kappa and a limit on excessive leniency in completeness judgments. Disagreements are retained for inspection.
+We also calibrate the evaluator against the product team's actual verdicts. We measure how consistently the evaluator agrees with human reviewers when they approve or correct an answer, account for agreement that could occur by chance and guard against excessive leniency when evaluating completeness. Disagreements are retained for inspection.
 
 There are limits to what this establishes. The historical interactions do not constitute an independent test set because they informed the development of the rubric. An answer the product team approves unchanged serves as its own reference for completeness. That comparison tests consistency with the accepted text rather than independent recognition of factual truth. We make those distinctions explicit because confidence in an evaluator must be proportionate to the evidence supporting it.
 
