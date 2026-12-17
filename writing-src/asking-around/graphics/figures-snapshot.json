@@ -1,112 +1,117 @@
 {
- "generatedAt": "2026-12-04T23:02:45.900Z",
+ "generatedAt": "2026-12-17",
  "page": {
-  "asOf": "2026-12-04T23:02:45.900Z",
-  "questionsAnswered": 507,
+  "asOf": "2026-12-17",
+  "questionsAnswered": 563,
   "hoursSaved": {
-   "total": 145.1,
-   "answersSavingTime": 129,
-   "manualMinutesPerQuestion": 70,
-   "reviewMinutesPerAnswer": 2.5,
+   "total": 1126,
+   "answersSavingTime": 563,
+   "hoursPerAsker": 1,
+   "hoursPerProductTeam": 1,
    "byLine": [
     {
      "id": "events",
      "label": "Events & Auctions",
-     "hours": 82.1
+     "hours": 692
     },
     {
      "id": "messaging",
      "label": "Messaging",
-     "hours": 49.5
+     "hours": 278
     },
     {
      "id": "unclear",
      "label": "Not identified",
-     "hours": 12.4
+     "hours": 108
     },
     {
      "id": "unrecorded",
      "label": "Not recorded",
-     "hours": 1.1
+     "hours": 44
+    },
+    {
+     "id": "momogood",
+     "label": "momoGood",
+     "hours": 4
     }
    ]
   },
   "agentScore": {
    "score": 84.6,
-   "scored": 195
+   "scored": 220
   },
   "outcomes": {
-   "total": 494,
+   "total": 543,
    "rows": [
     {
      "id": "approved",
      "label": "Approved as given",
      "scored": true,
      "how": "Scores 100",
-     "count": 132
+     "count": 147
     },
     {
      "id": "corrected",
      "label": "Corrected",
      "scored": true,
      "how": "Scored by how close it came",
-     "count": 63
+     "count": 73
     },
     {
      "id": "handoff",
      "label": "Passed to the team",
      "scored": false,
      "how": "Not scored",
-     "count": 60
+     "count": 63
     },
     {
      "id": "outOfReach",
      "label": "Couldn’t have known",
      "scored": false,
      "how": "Not scored",
-     "count": 93
+     "count": 101
     },
     {
      "id": "rejected",
      "label": "Flagged, waiting for the right answer",
      "scored": false,
      "how": "Not scored",
-     "count": 10
+     "count": 11
     },
     {
      "id": "unconfirmed",
      "label": "Nobody confirmed",
      "scored": false,
      "how": "Not scored",
-     "count": 129
+     "count": 126
     },
     {
      "id": "checking",
-     "label": "Still being graded",
+     "label": "Other / still being graded",
      "scored": false,
-     "how": "Not scored yet",
-     "count": 7
+     "how": "Not scored",
+     "count": 22
     }
    ]
   },
   "outOfReach": {
-   "total": 93,
+   "total": 101,
    "stated": null,
    "reasons": [
     {
      "id": "team_knowledge",
      "label": "Known from a teammate's experience",
-     "count": 52
+     "count": 54
     },
     {
      "id": "business_decision",
      "label": "A business decision",
-     "count": 23
+     "count": 27
     },
     {
      "id": "other_tool",
      "label": "In a tool Ask Product can’t see",
-     "count": 12
+     "count": 14
     },
     {
      "id": "customer_account",
@@ -173,21 +178,16 @@
    "scored": false,
    "how": "Not scored",
    "kinds": [
-    "not_reviewed",
-    "thread_answer",
-    "earlier_grade_only",
-    "closeness_not_scored"
+    "not_reviewed"
    ]
   },
   {
    "id": "checking",
-   "label": "Still being graded",
+   "label": "Other / still being graded",
    "scored": false,
-   "how": "Not scored yet",
+   "how": "Not scored",
    "kinds": [
-    "not_checked",
-    "closeness_reach_unchecked",
-    "closeness_old_rule"
+    "other_or_still_being_graded"
    ]
   }
  ]

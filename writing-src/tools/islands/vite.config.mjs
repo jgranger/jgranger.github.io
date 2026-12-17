@@ -25,6 +25,12 @@ const swap = {
     if (source.endsWith('use-ask-product-stats') && importer?.includes('ask-product-guide')) return path.join(here, 'stats.ts')
   },
   transform(code, id) {
+    if (id.endsWith('/ask-product-guide/numbers.tsx')) {
+      return code
+        .replace(/caption: .*answers saved someone the search.*minutes to check it\.`/, 'caption: `Each of the ${h.answersSavingTime} questions answered saves an estimated hour for the person asking and an hour for the product team.`')
+        .replace('An answer a reviewer changed isn’t counted. ', '')
+        .replace(/decimals: 1,(\s*label: 'Hours saved')/, 'decimals: 0,$1')
+    }
     if (id.endsWith('/learning-flywheel-art.tsx')) {
       return code
         .replace('10 50 540 470', '60 65 540 470')
